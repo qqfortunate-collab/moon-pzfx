@@ -1,0 +1,7 @@
+import {
+  "local/moon-pzfx" @pzfx,
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "js"
