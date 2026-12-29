@@ -1,0 +1,224 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<GraphPadPrismFile xmlns="http://graphpad.com/prism/Prism.htm" PrismXMLVersion="5.00">
+<TableSequence>
+
+<Ref ID="Table0" Selected="1"/>
+</TableSequence>
+<Table ID="Table0" XFormat="numbers" YFormat="SDN" TableType="XY" EVFormat="AsteriskAfterNumber">
+<Title>Data 1</Title>
+<XColumn Width="70" Subcolumns="1" Decimals="0">
+<Title>Time (Hour)</Title>
+<Subcolumn>
+<d>24</d>
+<d>48</d>
+<d>72</d>
+</Subcolumn>
+</XColumn>
+<XAdvancedColumn Version="1" Width="70" Decimals="0" Subcolumns="1">
+<Title>Time (Hour)</Title>
+<Subcolumn>
+<d>24</d>
+<d>48</d>
+<d>72</d>
+</Subcolumn>
+</XAdvancedColumn>
+<YColumn Width="210" Decimals="5" Subcolumns="3">
+<Title><B> 100</B><B>µM</B></Title>
+<Subcolumn>
+<d>87.3767</d>
+<d>92.96247</d>
+<d>97.86931</d>
+</Subcolumn>
+<Subcolumn>
+<d>5</d>
+<d>3</d>
+<d>4</d>
+</Subcolumn>
+<Subcolumn>
+<d>3</d>
+<d>3</d>
+<d>3</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="210" Decimals="5" Subcolumns="3">
+<Title><B> 50</B><B>µM</B></Title>
+<Subcolumn>
+<d>71.94821</d>
+<d>88.41739</d>
+<d>98.92533</d>
+</Subcolumn>
+<Subcolumn>
+<d>2</d>
+<d>3</d>
+<d>4</d>
+</Subcolumn>
+<Subcolumn>
+<d>3</d>
+<d>3</d>
+<d>3</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="210" Decimals="5" Subcolumns="3">
+<Title><B> 25</B><B>µM</B></Title>
+<Subcolumn>
+<d>61.5187</d>
+<d>83.3445</d>
+<d>92.69091</d>
+</Subcolumn>
+<Subcolumn>
+<d>4.3</d>
+<d>2.1</d>
+<d>1.9</d>
+</Subcolumn>
+<Subcolumn>
+<d>3</d>
+<d>3</d>
+<d>3</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="210" Decimals="5" Subcolumns="3">
+<Title><B>12.5</B><B>µM</B></Title>
+<Subcolumn>
+<d>52.16811</d>
+<d>63.69806</d>
+<d>85.14749</d>
+</Subcolumn>
+<Subcolumn>
+<d>6</d>
+<d>5</d>
+<d>4</d>
+</Subcolumn>
+<Subcolumn>
+<d>3</d>
+<d>3</d>
+<d>3</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="210" Decimals="6" Subcolumns="3">
+<Title><B> 6.25</B><B>µM</B></Title>
+<Subcolumn>
+<d>45.69462</d>
+<d>56.86369</d>
+<d>82.92972</d>
+</Subcolumn>
+<Subcolumn>
+<d>3</d>
+<d>4</d>
+<d>2</d>
+</Subcolumn>
+<Subcolumn>
+<d>3</d>
+<d>3</d>
+<d>3</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="210" Decimals="6" Subcolumns="3">
+<Title><B> 3.12</B><B>µM</B></Title>
+<Subcolumn>
+<d>34.54583</d>
+<d>42.23358</d>
+<d>77.27002</d>
+</Subcolumn>
+<Subcolumn>
+<d>2</d>
+<d>3</d>
+<d>4</d>
+</Subcolumn>
+<Subcolumn>
+<d>3</d>
+<d>3</d>
+<d>3</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="210" Decimals="5" Subcolumns="3">
+<Title><B> 1.5</B><B>µM</B></Title>
+<Subcolumn>
+<d>31.27312</d>
+<d>41.87048</d>
+<d>73.60823</d>
+</Subcolumn>
+<Subcolumn>
+<d>2</d>
+<d>4</d>
+<d>3</d>
+</Subcolumn>
+<Subcolumn>
+<d>3</d>
+<d>3</d>
+<d>3</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="210" Decimals="4" Subcolumns="3">
+<Title><B> 0.75µM</B></Title>
+<Subcolumn>
+<d>29.0098</d>
+<d>40.876</d>
+<d>69.765</d>
+</Subcolumn>
+<Subcolumn>
+<d>3</d>
+<d>5</d>
+<d>4</d>
+</Subcolumn>
+<Subcolumn>
+<d>3</d>
+<d>3</d>
+<d>3</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="210" Decimals="5" Subcolumns="3">
+<Title><B> 0.35µM</B></Title>
+<Subcolumn>
+<d>19.37115</d>
+<d>37.54189</d>
+<d>65.6543</d>
+</Subcolumn>
+<Subcolumn>
+<d>2</d>
+<d>1</d>
+<d>2</d>
+</Subcolumn>
+<Subcolumn>
+<d>3</d>
+<d>3</d>
+<d>3</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="210" Decimals="4" Subcolumns="3">
+<Title><B> 0.1µM</B></Title>
+<Subcolumn>
+<d>11.76</d>
+<d>27.12</d>
+<d>50.7345</d>
+</Subcolumn>
+<Subcolumn>
+<d>3</d>
+<d>4</d>
+<d>5</d>
+</Subcolumn>
+<Subcolumn>
+<d>3</d>
+<d>3</d>
+<d>3</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="210" Decimals="5" Subcolumns="3">
+<Title><B>0.05µM</B></Title>
+<Subcolumn>
+<d>7.0076</d>
+<d>20.88765</d>
+<d>40</d>
+</Subcolumn>
+<Subcolumn>
+<d>4</d>
+<d>3</d>
+<d>2.5</d>
+</Subcolumn>
+<Subcolumn>
+<d>3</d>
+<d>3</d>
+<d>3</d>
+</Subcolumn>
+</YColumn>
+</Table>
+</GraphPadPrismFile>

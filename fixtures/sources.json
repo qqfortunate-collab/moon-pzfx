@@ -1,0 +1,128 @@
+[
+  {
+    "file": "c1.pzfx",
+    "record": 8130954,
+    "doi": "10.5281/zenodo.8130954",
+    "authors": [
+      "Faten Q. Ibraheem",
+      "Nidhal K. Maraie",
+      "Basma Talib Al-Sudani",
+      "Ayad M.R. Raauf"
+    ],
+    "title": "Time response curves by graph pad prism",
+    "published": "2023-07-10",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "original": "Time response C1 24 48 72.pzfx",
+    "url": "https://zenodo.org/records/8130954/files/Time%20response%20C1%2024%2048%2072.pzfx?download=1",
+    "size_bytes": 27545,
+    "zenodo_md5": "37e58fba763b1a4392b372a7a9b9e347",
+    "tables_sha256": "96db6322e86aed26582ccc5848a4ea8ec05d726c992960ce3e03b826c1200ec9",
+    "wrapper": "plain",
+    "changes": "Only the table sequence and table nodes are retained. Creation details, info sheets, templates and XSL instructions removed. XML markup normalised."
+  },
+  {
+    "file": "c3.pzfx",
+    "record": 8130954,
+    "doi": "10.5281/zenodo.8130954",
+    "authors": [
+      "Faten Q. Ibraheem",
+      "Nidhal K. Maraie",
+      "Basma Talib Al-Sudani",
+      "Ayad M.R. Raauf"
+    ],
+    "title": "Time response curves by graph pad prism",
+    "published": "2023-07-10",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "original": "Time response C3 24 48 72.pzfx",
+    "url": "https://zenodo.org/records/8130954/files/Time%20response%20C3%2024%2048%2072.pzfx?download=1",
+    "size_bytes": 33388,
+    "zenodo_md5": "157dd74858a32f5f9427eb87044ac09a",
+    "tables_sha256": "c261f97ec4c505681fe98919e54c6a0232e6027459aac0c6743a17b43c5c4f8e",
+    "wrapper": "plain",
+    "changes": "Only the table sequence and table nodes are retained. Creation details, info sheets, templates and XSL instructions removed. XML markup normalised."
+  },
+  {
+    "file": "c6.pzfx",
+    "record": 8130954,
+    "doi": "10.5281/zenodo.8130954",
+    "authors": [
+      "Faten Q. Ibraheem",
+      "Nidhal K. Maraie",
+      "Basma Talib Al-Sudani",
+      "Ayad M.R. Raauf"
+    ],
+    "title": "Time response curves by graph pad prism",
+    "published": "2023-07-10",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "original": "Time response C6 24 48 72.pzfx",
+    "url": "https://zenodo.org/records/8130954/files/Time%20response%20C6%2024%2048%2072.pzfx?download=1",
+    "size_bytes": 27743,
+    "zenodo_md5": "0a7b8e4c25030dc2fc6ec73e814f20b7",
+    "tables_sha256": "bbd881229a65c0ef9eaf38ebc0471a6c4f0308b68a7604d03aae7fe9fc93c074",
+    "wrapper": "plain",
+    "changes": "Only the table sequence and table nodes are retained. Creation details, info sheets, templates and XSL instructions removed. XML markup normalised."
+  },
+  {
+    "file": "c7.pzfx",
+    "record": 8130954,
+    "doi": "10.5281/zenodo.8130954",
+    "authors": [
+      "Faten Q. Ibraheem",
+      "Nidhal K. Maraie",
+      "Basma Talib Al-Sudani",
+      "Ayad M.R. Raauf"
+    ],
+    "title": "Time response curves by graph pad prism",
+    "published": "2023-07-10",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "original": "Time response C7 24 48 72.pzfx",
+    "url": "https://zenodo.org/records/8130954/files/Time%20response%20C7%2024%2048%2072.pzfx?download=1",
+    "size_bytes": 27795,
+    "zenodo_md5": "74ee12d03f3cc4cc83ca4620a2993564",
+    "tables_sha256": "e2d054409e1e4b83ee19eb2cbf0eb6626c0a1d7fa00f7bec5702fd409afbe427",
+    "wrapper": "plain",
+    "changes": "Only the table sequence and table nodes are retained. Creation details, info sheets, templates and XSL instructions removed. XML markup normalised."
+  },
+  {
+    "file": "viability.pzfx",
+    "record": 14034468,
+    "doi": "10.5281/zenodo.14034468",
+    "authors": [
+      "Zanato, Chiara"
+    ],
+    "title": "Cell Viability Assay",
+    "published": "2024-11-04",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "original": "4b_LME141_Viability.pzfx",
+    "url": "https://zenodo.org/records/14034468/files/4b_LME141_Viability.pzfx?download=1",
+    "size_bytes": 77637,
+    "zenodo_md5": "59bff0b16a5f630a3eaea5f88c838007",
+    "tables_sha256": "9dbf2ab145d616fcce5f362be95d931652109f1a08da86ec135e9cfa7f500c3a",
+    "wrapper": "stylesheet",
+    "changes": "Only the table sequence and table nodes are retained. Creation details, info sheets, templates and XSL instructions removed. XML markup normalised."
+  },
+  {
+    "file": "viability-ic50.pzfx",
+    "record": 14034468,
+    "doi": "10.5281/zenodo.14034468",
+    "authors": [
+      "Zanato, Chiara"
+    ],
+    "title": "Cell Viability Assay",
+    "published": "2024-11-04",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "original": "4b_LME141_Viability_IC50.pzfx",
+    "url": "https://zenodo.org/records/14034468/files/4b_LME141_Viability_IC50.pzfx?download=1",
+    "size_bytes": 32122,
+    "zenodo_md5": "e3bd82368e75ec3a42f3c9b94d03486d",
+    "tables_sha256": "ef9753523751e05e7570897834987a7e17211fa303f5fef216c71fe32ceeb1f6",
+    "wrapper": "plain",
+    "changes": "Only the table sequence and table nodes are retained. Creation details, info sheets, templates and XSL instructions removed. XML markup normalised."
+  }
+]

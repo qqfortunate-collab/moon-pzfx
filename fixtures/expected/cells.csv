@@ -1,0 +1,718 @@
+file,table_no,table_id,row,row_title,x_raw,x_state,x_excluded,series_no,series_title,sub_no,sub_title,role,raw,state,excluded
+c1.pzfx,1,Table0,1,,24,value,false,1, 100µM,1,,mean,69.43074,value,false
+c1.pzfx,1,Table0,1,,24,value,false,1, 100µM,2,,sd,2,value,false
+c1.pzfx,1,Table0,1,,24,value,false,1, 100µM,3,,n,3,value,false
+c1.pzfx,1,Table0,1,,24,value,false,2, 50µM,1,,mean,60.08015,value,false
+c1.pzfx,1,Table0,1,,24,value,false,2, 50µM,2,,sd,4,value,false
+c1.pzfx,1,Table0,1,,24,value,false,2, 50µM,3,,n,3,value,false
+c1.pzfx,1,Table0,1,,24,value,false,3, 25µM,1,,mean,55,value,false
+c1.pzfx,1,Table0,1,,24,value,false,3, 25µM,2,,sd,3,value,false
+c1.pzfx,1,Table0,1,,24,value,false,3, 25µM,3,,n,3,value,false
+c1.pzfx,1,Table0,1,,24,value,false,4,12.5µM,1,,mean,39.58076,value,false
+c1.pzfx,1,Table0,1,,24,value,false,4,12.5µM,2,,sd,1.4,value,false
+c1.pzfx,1,Table0,1,,24,value,false,4,12.5µM,3,,n,3,value,false
+c1.pzfx,1,Table0,1,,24,value,false,5,6.25µM,1,,mean,33.46691,value,false
+c1.pzfx,1,Table0,1,,24,value,false,5,6.25µM,2,,sd,2,value,false
+c1.pzfx,1,Table0,1,,24,value,false,5,6.25µM,3,,n,3,value,false
+c1.pzfx,1,Table0,1,,24,value,false,6, 3.12µM,1,,mean,26,value,false
+c1.pzfx,1,Table0,1,,24,value,false,6, 3.12µM,2,,sd,2,value,false
+c1.pzfx,1,Table0,1,,24,value,false,6, 3.12µM,3,,n,3,value,false
+c1.pzfx,1,Table0,1,,24,value,false,7, 1.5µM,1,,mean,9.371147,value,false
+c1.pzfx,1,Table0,1,,24,value,false,7, 1.5µM,2,,sd,1,value,false
+c1.pzfx,1,Table0,1,,24,value,false,7, 1.5µM,3,,n,3,value,false
+c1.pzfx,1,Table0,1,,24,value,false,8,0.75µM,1,,mean,5.57554,value,false
+c1.pzfx,1,Table0,1,,24,value,false,8,0.75µM,2,,sd,2,value,false
+c1.pzfx,1,Table0,1,,24,value,false,8,0.75µM,3,,n,3,value,false
+c1.pzfx,1,Table0,1,,24,value,false,9, 0.35µM,1,,mean,4,value,false
+c1.pzfx,1,Table0,1,,24,value,false,9, 0.35µM,2,,sd,3,value,false
+c1.pzfx,1,Table0,1,,24,value,false,9, 0.35µM,3,,n,3,value,false
+c1.pzfx,1,Table0,1,,24,value,false,10,0.1µM,1,,mean,3.844424,value,false
+c1.pzfx,1,Table0,1,,24,value,false,10,0.1µM,2,,sd,3,value,false
+c1.pzfx,1,Table0,1,,24,value,false,10,0.1µM,3,,n,3,value,false
+c1.pzfx,1,Table0,1,,24,value,false,11,0.05µM,1,,mean,1.873,value,false
+c1.pzfx,1,Table0,1,,24,value,false,11,0.05µM,2,,sd,2,value,false
+c1.pzfx,1,Table0,1,,24,value,false,11,0.05µM,3,,n,3,value,false
+c1.pzfx,1,Table0,2,,48,value,false,1, 100µM,1,,mean,78.98962,value,false
+c1.pzfx,1,Table0,2,,48,value,false,1, 100µM,2,,sd,3,value,false
+c1.pzfx,1,Table0,2,,48,value,false,1, 100µM,3,,n,3,value,false
+c1.pzfx,1,Table0,2,,48,value,false,2, 50µM,1,,mean,69.46165,value,false
+c1.pzfx,1,Table0,2,,48,value,false,2, 50µM,2,,sd,2,value,false
+c1.pzfx,1,Table0,2,,48,value,false,2, 50µM,3,,n,3,value,false
+c1.pzfx,1,Table0,2,,48,value,false,3, 25µM,1,,mean,51,value,false
+c1.pzfx,1,Table0,2,,48,value,false,3, 25µM,2,,sd,1,value,false
+c1.pzfx,1,Table0,2,,48,value,false,3, 25µM,3,,n,3,value,false
+c1.pzfx,1,Table0,2,,48,value,false,4,12.5µM,1,,mean,48.39019,value,false
+c1.pzfx,1,Table0,2,,48,value,false,4,12.5µM,2,,sd,1.8,value,false
+c1.pzfx,1,Table0,2,,48,value,false,4,12.5µM,3,,n,3,value,false
+c1.pzfx,1,Table0,2,,48,value,false,5,6.25µM,1,,mean,46.55789,value,false
+c1.pzfx,1,Table0,2,,48,value,false,5,6.25µM,2,,sd,3,value,false
+c1.pzfx,1,Table0,2,,48,value,false,5,6.25µM,3,,n,3,value,false
+c1.pzfx,1,Table0,2,,48,value,false,6, 3.12µM,1,,mean,37,value,false
+c1.pzfx,1,Table0,2,,48,value,false,6, 3.12µM,2,,sd,2,value,false
+c1.pzfx,1,Table0,2,,48,value,false,6, 3.12µM,3,,n,3,value,false
+c1.pzfx,1,Table0,2,,48,value,false,7, 1.5µM,1,,mean,34.95332,value,false
+c1.pzfx,1,Table0,2,,48,value,false,7, 1.5µM,2,,sd,1,value,false
+c1.pzfx,1,Table0,2,,48,value,false,7, 1.5µM,3,,n,3,value,false
+c1.pzfx,1,Table0,2,,48,value,false,8,0.75µM,1,,mean,29.62466,value,false
+c1.pzfx,1,Table0,2,,48,value,false,8,0.75µM,2,,sd,1,value,false
+c1.pzfx,1,Table0,2,,48,value,false,8,0.75µM,3,,n,3,value,false
+c1.pzfx,1,Table0,2,,48,value,false,9, 0.35µM,1,,mean,23,value,false
+c1.pzfx,1,Table0,2,,48,value,false,9, 0.35µM,2,,sd,4,value,false
+c1.pzfx,1,Table0,2,,48,value,false,9, 0.35µM,3,,n,3,value,false
+c1.pzfx,1,Table0,2,,48,value,false,10,0.1µM,1,,mean,8.481903,value,false
+c1.pzfx,1,Table0,2,,48,value,false,10,0.1µM,2,,sd,3,value,false
+c1.pzfx,1,Table0,2,,48,value,false,10,0.1µM,3,,n,3,value,false
+c1.pzfx,1,Table0,2,,48,value,false,11,0.05µM,1,,mean,5.8743,value,false
+c1.pzfx,1,Table0,2,,48,value,false,11,0.05µM,2,,sd,1,value,false
+c1.pzfx,1,Table0,2,,48,value,false,11,0.05µM,3,,n,3,value,false
+c1.pzfx,1,Table0,3,,72,value,false,1, 100µM,1,,mean,94.45,value,false
+c1.pzfx,1,Table0,3,,72,value,false,1, 100µM,2,,sd,1.3,value,false
+c1.pzfx,1,Table0,3,,72,value,false,1, 100µM,3,,n,3,value,false
+c1.pzfx,1,Table0,3,,72,value,false,2, 50µM,1,,mean,90.558,value,false
+c1.pzfx,1,Table0,3,,72,value,false,2, 50µM,2,,sd,3,value,false
+c1.pzfx,1,Table0,3,,72,value,false,2, 50µM,3,,n,3,value,false
+c1.pzfx,1,Table0,3,,72,value,false,3, 25µM,1,,mean,83,value,false
+c1.pzfx,1,Table0,3,,72,value,false,3, 25µM,2,,sd,2,value,false
+c1.pzfx,1,Table0,3,,72,value,false,3, 25µM,3,,n,3,value,false
+c1.pzfx,1,Table0,3,,72,value,false,4,12.5µM,1,,mean,78.7011,value,false
+c1.pzfx,1,Table0,3,,72,value,false,4,12.5µM,2,,sd,4,value,false
+c1.pzfx,1,Table0,3,,72,value,false,4,12.5µM,3,,n,3,value,false
+c1.pzfx,1,Table0,3,,72,value,false,5,6.25µM,1,,mean,64.674,value,false
+c1.pzfx,1,Table0,3,,72,value,false,5,6.25µM,2,,sd,4,value,false
+c1.pzfx,1,Table0,3,,72,value,false,5,6.25µM,3,,n,3,value,false
+c1.pzfx,1,Table0,3,,72,value,false,6, 3.12µM,1,,mean,50,value,false
+c1.pzfx,1,Table0,3,,72,value,false,6, 3.12µM,2,,sd,4,value,false
+c1.pzfx,1,Table0,3,,72,value,false,6, 3.12µM,3,,n,3,value,false
+c1.pzfx,1,Table0,3,,72,value,false,7, 1.5µM,1,,mean,45.59405,value,false
+c1.pzfx,1,Table0,3,,72,value,false,7, 1.5µM,2,,sd,2,value,false
+c1.pzfx,1,Table0,3,,72,value,false,7, 1.5µM,3,,n,3,value,false
+c1.pzfx,1,Table0,3,,72,value,false,8,0.75µM,1,,mean,40.964,value,false
+c1.pzfx,1,Table0,3,,72,value,false,8,0.75µM,2,,sd,4,value,false
+c1.pzfx,1,Table0,3,,72,value,false,8,0.75µM,3,,n,3,value,false
+c1.pzfx,1,Table0,3,,72,value,false,9, 0.35µM,1,,mean,35,value,false
+c1.pzfx,1,Table0,3,,72,value,false,9, 0.35µM,2,,sd,2,value,false
+c1.pzfx,1,Table0,3,,72,value,false,9, 0.35µM,3,,n,3,value,false
+c1.pzfx,1,Table0,3,,72,value,false,10,0.1µM,1,,mean,14.23287,value,false
+c1.pzfx,1,Table0,3,,72,value,false,10,0.1µM,2,,sd,2.1,value,false
+c1.pzfx,1,Table0,3,,72,value,false,10,0.1µM,3,,n,3,value,false
+c1.pzfx,1,Table0,3,,72,value,false,11,0.05µM,1,,mean,8.0987,value,false
+c1.pzfx,1,Table0,3,,72,value,false,11,0.05µM,2,,sd,1,value,false
+c1.pzfx,1,Table0,3,,72,value,false,11,0.05µM,3,,n,3,value,false
+c3.pzfx,1,Table0,1,,24,value,false,1, 100µM,1,,mean,87.3767,value,false
+c3.pzfx,1,Table0,1,,24,value,false,1, 100µM,2,,sd,5,value,false
+c3.pzfx,1,Table0,1,,24,value,false,1, 100µM,3,,n,3,value,false
+c3.pzfx,1,Table0,1,,24,value,false,2, 50µM,1,,mean,71.94821,value,false
+c3.pzfx,1,Table0,1,,24,value,false,2, 50µM,2,,sd,2,value,false
+c3.pzfx,1,Table0,1,,24,value,false,2, 50µM,3,,n,3,value,false
+c3.pzfx,1,Table0,1,,24,value,false,3, 25µM,1,,mean,61.5187,value,false
+c3.pzfx,1,Table0,1,,24,value,false,3, 25µM,2,,sd,4.3,value,false
+c3.pzfx,1,Table0,1,,24,value,false,3, 25µM,3,,n,3,value,false
+c3.pzfx,1,Table0,1,,24,value,false,4,12.5µM,1,,mean,52.16811,value,false
+c3.pzfx,1,Table0,1,,24,value,false,4,12.5µM,2,,sd,6,value,false
+c3.pzfx,1,Table0,1,,24,value,false,4,12.5µM,3,,n,3,value,false
+c3.pzfx,1,Table0,1,,24,value,false,5, 6.25µM,1,,mean,45.69462,value,false
+c3.pzfx,1,Table0,1,,24,value,false,5, 6.25µM,2,,sd,3,value,false
+c3.pzfx,1,Table0,1,,24,value,false,5, 6.25µM,3,,n,3,value,false
+c3.pzfx,1,Table0,1,,24,value,false,6, 3.12µM,1,,mean,34.54583,value,false
+c3.pzfx,1,Table0,1,,24,value,false,6, 3.12µM,2,,sd,2,value,false
+c3.pzfx,1,Table0,1,,24,value,false,6, 3.12µM,3,,n,3,value,false
+c3.pzfx,1,Table0,1,,24,value,false,7, 1.5µM,1,,mean,31.27312,value,false
+c3.pzfx,1,Table0,1,,24,value,false,7, 1.5µM,2,,sd,2,value,false
+c3.pzfx,1,Table0,1,,24,value,false,7, 1.5µM,3,,n,3,value,false
+c3.pzfx,1,Table0,1,,24,value,false,8, 0.75µM,1,,mean,29.0098,value,false
+c3.pzfx,1,Table0,1,,24,value,false,8, 0.75µM,2,,sd,3,value,false
+c3.pzfx,1,Table0,1,,24,value,false,8, 0.75µM,3,,n,3,value,false
+c3.pzfx,1,Table0,1,,24,value,false,9, 0.35µM,1,,mean,19.37115,value,false
+c3.pzfx,1,Table0,1,,24,value,false,9, 0.35µM,2,,sd,2,value,false
+c3.pzfx,1,Table0,1,,24,value,false,9, 0.35µM,3,,n,3,value,false
+c3.pzfx,1,Table0,1,,24,value,false,10, 0.1µM,1,,mean,11.76,value,false
+c3.pzfx,1,Table0,1,,24,value,false,10, 0.1µM,2,,sd,3,value,false
+c3.pzfx,1,Table0,1,,24,value,false,10, 0.1µM,3,,n,3,value,false
+c3.pzfx,1,Table0,1,,24,value,false,11,0.05µM,1,,mean,7.0076,value,false
+c3.pzfx,1,Table0,1,,24,value,false,11,0.05µM,2,,sd,4,value,false
+c3.pzfx,1,Table0,1,,24,value,false,11,0.05µM,3,,n,3,value,false
+c3.pzfx,1,Table0,2,,48,value,false,1, 100µM,1,,mean,92.96247,value,false
+c3.pzfx,1,Table0,2,,48,value,false,1, 100µM,2,,sd,3,value,false
+c3.pzfx,1,Table0,2,,48,value,false,1, 100µM,3,,n,3,value,false
+c3.pzfx,1,Table0,2,,48,value,false,2, 50µM,1,,mean,88.41739,value,false
+c3.pzfx,1,Table0,2,,48,value,false,2, 50µM,2,,sd,3,value,false
+c3.pzfx,1,Table0,2,,48,value,false,2, 50µM,3,,n,3,value,false
+c3.pzfx,1,Table0,2,,48,value,false,3, 25µM,1,,mean,83.3445,value,false
+c3.pzfx,1,Table0,2,,48,value,false,3, 25µM,2,,sd,2.1,value,false
+c3.pzfx,1,Table0,2,,48,value,false,3, 25µM,3,,n,3,value,false
+c3.pzfx,1,Table0,2,,48,value,false,4,12.5µM,1,,mean,63.69806,value,false
+c3.pzfx,1,Table0,2,,48,value,false,4,12.5µM,2,,sd,5,value,false
+c3.pzfx,1,Table0,2,,48,value,false,4,12.5µM,3,,n,3,value,false
+c3.pzfx,1,Table0,2,,48,value,false,5, 6.25µM,1,,mean,56.86369,value,false
+c3.pzfx,1,Table0,2,,48,value,false,5, 6.25µM,2,,sd,4,value,false
+c3.pzfx,1,Table0,2,,48,value,false,5, 6.25µM,3,,n,3,value,false
+c3.pzfx,1,Table0,2,,48,value,false,6, 3.12µM,1,,mean,42.23358,value,false
+c3.pzfx,1,Table0,2,,48,value,false,6, 3.12µM,2,,sd,3,value,false
+c3.pzfx,1,Table0,2,,48,value,false,6, 3.12µM,3,,n,3,value,false
+c3.pzfx,1,Table0,2,,48,value,false,7, 1.5µM,1,,mean,41.87048,value,false
+c3.pzfx,1,Table0,2,,48,value,false,7, 1.5µM,2,,sd,4,value,false
+c3.pzfx,1,Table0,2,,48,value,false,7, 1.5µM,3,,n,3,value,false
+c3.pzfx,1,Table0,2,,48,value,false,8, 0.75µM,1,,mean,40.876,value,false
+c3.pzfx,1,Table0,2,,48,value,false,8, 0.75µM,2,,sd,5,value,false
+c3.pzfx,1,Table0,2,,48,value,false,8, 0.75µM,3,,n,3,value,false
+c3.pzfx,1,Table0,2,,48,value,false,9, 0.35µM,1,,mean,37.54189,value,false
+c3.pzfx,1,Table0,2,,48,value,false,9, 0.35µM,2,,sd,1,value,false
+c3.pzfx,1,Table0,2,,48,value,false,9, 0.35µM,3,,n,3,value,false
+c3.pzfx,1,Table0,2,,48,value,false,10, 0.1µM,1,,mean,27.12,value,false
+c3.pzfx,1,Table0,2,,48,value,false,10, 0.1µM,2,,sd,4,value,false
+c3.pzfx,1,Table0,2,,48,value,false,10, 0.1µM,3,,n,3,value,false
+c3.pzfx,1,Table0,2,,48,value,false,11,0.05µM,1,,mean,20.88765,value,false
+c3.pzfx,1,Table0,2,,48,value,false,11,0.05µM,2,,sd,3,value,false
+c3.pzfx,1,Table0,2,,48,value,false,11,0.05µM,3,,n,3,value,false
+c3.pzfx,1,Table0,3,,72,value,false,1, 100µM,1,,mean,97.86931,value,false
+c3.pzfx,1,Table0,3,,72,value,false,1, 100µM,2,,sd,4,value,false
+c3.pzfx,1,Table0,3,,72,value,false,1, 100µM,3,,n,3,value,false
+c3.pzfx,1,Table0,3,,72,value,false,2, 50µM,1,,mean,98.92533,value,false
+c3.pzfx,1,Table0,3,,72,value,false,2, 50µM,2,,sd,4,value,false
+c3.pzfx,1,Table0,3,,72,value,false,2, 50µM,3,,n,3,value,false
+c3.pzfx,1,Table0,3,,72,value,false,3, 25µM,1,,mean,92.69091,value,false
+c3.pzfx,1,Table0,3,,72,value,false,3, 25µM,2,,sd,1.9,value,false
+c3.pzfx,1,Table0,3,,72,value,false,3, 25µM,3,,n,3,value,false
+c3.pzfx,1,Table0,3,,72,value,false,4,12.5µM,1,,mean,85.14749,value,false
+c3.pzfx,1,Table0,3,,72,value,false,4,12.5µM,2,,sd,4,value,false
+c3.pzfx,1,Table0,3,,72,value,false,4,12.5µM,3,,n,3,value,false
+c3.pzfx,1,Table0,3,,72,value,false,5, 6.25µM,1,,mean,82.92972,value,false
+c3.pzfx,1,Table0,3,,72,value,false,5, 6.25µM,2,,sd,2,value,false
+c3.pzfx,1,Table0,3,,72,value,false,5, 6.25µM,3,,n,3,value,false
+c3.pzfx,1,Table0,3,,72,value,false,6, 3.12µM,1,,mean,77.27002,value,false
+c3.pzfx,1,Table0,3,,72,value,false,6, 3.12µM,2,,sd,4,value,false
+c3.pzfx,1,Table0,3,,72,value,false,6, 3.12µM,3,,n,3,value,false
+c3.pzfx,1,Table0,3,,72,value,false,7, 1.5µM,1,,mean,73.60823,value,false
+c3.pzfx,1,Table0,3,,72,value,false,7, 1.5µM,2,,sd,3,value,false
+c3.pzfx,1,Table0,3,,72,value,false,7, 1.5µM,3,,n,3,value,false
+c3.pzfx,1,Table0,3,,72,value,false,8, 0.75µM,1,,mean,69.765,value,false
+c3.pzfx,1,Table0,3,,72,value,false,8, 0.75µM,2,,sd,4,value,false
+c3.pzfx,1,Table0,3,,72,value,false,8, 0.75µM,3,,n,3,value,false
+c3.pzfx,1,Table0,3,,72,value,false,9, 0.35µM,1,,mean,65.6543,value,false
+c3.pzfx,1,Table0,3,,72,value,false,9, 0.35µM,2,,sd,2,value,false
+c3.pzfx,1,Table0,3,,72,value,false,9, 0.35µM,3,,n,3,value,false
+c3.pzfx,1,Table0,3,,72,value,false,10, 0.1µM,1,,mean,50.7345,value,false
+c3.pzfx,1,Table0,3,,72,value,false,10, 0.1µM,2,,sd,5,value,false
+c3.pzfx,1,Table0,3,,72,value,false,10, 0.1µM,3,,n,3,value,false
+c3.pzfx,1,Table0,3,,72,value,false,11,0.05µM,1,,mean,40,value,false
+c3.pzfx,1,Table0,3,,72,value,false,11,0.05µM,2,,sd,2.5,value,false
+c3.pzfx,1,Table0,3,,72,value,false,11,0.05µM,3,,n,3,value,false
+c6.pzfx,1,Table0,1,,24,value,false,1,100µM,1,,mean,87.312,value,false
+c6.pzfx,1,Table0,1,,24,value,false,1,100µM,2,,sd,5,value,false
+c6.pzfx,1,Table0,1,,24,value,false,1,100µM,3,,n,3,value,false
+c6.pzfx,1,Table0,1,,24,value,false,2,50µM,1,,mean,70.91776,value,false
+c6.pzfx,1,Table0,1,,24,value,false,2,50µM,2,,sd,4,value,false
+c6.pzfx,1,Table0,1,,24,value,false,2,50µM,3,,n,3,value,false
+c6.pzfx,1,Table0,1,,24,value,false,3,25µM,1,,mean,60,value,false
+c6.pzfx,1,Table0,1,,24,value,false,3,25µM,2,,sd,3,value,false
+c6.pzfx,1,Table0,1,,24,value,false,3,25µM,3,,n,3,value,false
+c6.pzfx,1,Table0,1,,24,value,false,4,12.5µM,1,,mean,52.1677,value,false
+c6.pzfx,1,Table0,1,,24,value,false,4,12.5µM,2,,sd,1.4,value,false
+c6.pzfx,1,Table0,1,,24,value,false,4,12.5µM,3,,n,3,value,false
+c6.pzfx,1,Table0,1,,24,value,false,5,6.25µM,1,,mean,45.6966,value,false
+c6.pzfx,1,Table0,1,,24,value,false,5,6.25µM,2,,sd,2,value,false
+c6.pzfx,1,Table0,1,,24,value,false,5,6.25µM,3,,n,3,value,false
+c6.pzfx,1,Table0,1,,24,value,false,6,3.12µM,1,,mean,35,value,false
+c6.pzfx,1,Table0,1,,24,value,false,6,3.12µM,2,,sd,5,value,false
+c6.pzfx,1,Table0,1,,24,value,false,6,3.12µM,3,,n,3,value,false
+c6.pzfx,1,Table0,1,,24,value,false,7,1.5µM,1,,mean,30.60549,value,false
+c6.pzfx,1,Table0,1,,24,value,false,7,1.5µM,2,,sd,1,value,false
+c6.pzfx,1,Table0,1,,24,value,false,7,1.5µM,3,,n,3,value,false
+c6.pzfx,1,Table0,1,,24,value,false,8,0.75µM,1,,mean,25.0667,value,false
+c6.pzfx,1,Table0,1,,24,value,false,8,0.75µM,2,,sd,2,value,false
+c6.pzfx,1,Table0,1,,24,value,false,8,0.75µM,3,,n,3,value,false
+c6.pzfx,1,Table0,1,,24,value,false,9,0.35µM,1,,mean,20,value,false
+c6.pzfx,1,Table0,1,,24,value,false,9,0.35µM,2,,sd,4,value,false
+c6.pzfx,1,Table0,1,,24,value,false,9,0.35µM,3,,n,3,value,false
+c6.pzfx,1,Table0,1,,24,value,false,10,0.1µM,1,,mean,17.332,value,false
+c6.pzfx,1,Table0,1,,24,value,false,10,0.1µM,2,,sd,3,value,false
+c6.pzfx,1,Table0,1,,24,value,false,10,0.1µM,3,,n,3,value,false
+c6.pzfx,1,Table0,1,,24,value,false,11,0.05µM,1,,mean,12.6786,value,false
+c6.pzfx,1,Table0,1,,24,value,false,11,0.05µM,2,,sd,0.03,value,false
+c6.pzfx,1,Table0,1,,24,value,false,11,0.05µM,3,,n,3,value,false
+c6.pzfx,1,Table0,2,,48,value,false,1,100µM,1,,mean,91.3599,value,false
+c6.pzfx,1,Table0,2,,48,value,false,1,100µM,2,,sd,3,value,false
+c6.pzfx,1,Table0,2,,48,value,false,1,100µM,3,,n,3,value,false
+c6.pzfx,1,Table0,2,,48,value,false,2,50µM,1,,mean,87.413,value,false
+c6.pzfx,1,Table0,2,,48,value,false,2,50µM,2,,sd,3,value,false
+c6.pzfx,1,Table0,2,,48,value,false,2,50µM,3,,n,3,value,false
+c6.pzfx,1,Table0,2,,48,value,false,3,25µM,1,,mean,82,value,false
+c6.pzfx,1,Table0,2,,48,value,false,3,25µM,2,,sd,5,value,false
+c6.pzfx,1,Table0,2,,48,value,false,3,25µM,3,,n,3,value,false
+c6.pzfx,1,Table0,2,,48,value,false,4,12.5µM,1,,mean,73.6911,value,false
+c6.pzfx,1,Table0,2,,48,value,false,4,12.5µM,2,,sd,5,value,false
+c6.pzfx,1,Table0,2,,48,value,false,4,12.5µM,3,,n,3,value,false
+c6.pzfx,1,Table0,2,,48,value,false,5,6.25µM,1,,mean,67.8423,value,false
+c6.pzfx,1,Table0,2,,48,value,false,5,6.25µM,2,,sd,3,value,false
+c6.pzfx,1,Table0,2,,48,value,false,5,6.25µM,3,,n,3,value,false
+c6.pzfx,1,Table0,2,,48,value,false,6,3.12µM,1,,mean,52,value,false
+c6.pzfx,1,Table0,2,,48,value,false,6,3.12µM,2,,sd,6,value,false
+c6.pzfx,1,Table0,2,,48,value,false,6,3.12µM,3,,n,3,value,false
+c6.pzfx,1,Table0,2,,48,value,false,7,1.5µM,1,,mean,46.8737,value,false
+c6.pzfx,1,Table0,2,,48,value,false,7,1.5µM,2,,sd,1,value,false
+c6.pzfx,1,Table0,2,,48,value,false,7,1.5µM,3,,n,3,value,false
+c6.pzfx,1,Table0,2,,48,value,false,8,0.75µM,1,,mean,35.7776,value,false
+c6.pzfx,1,Table0,2,,48,value,false,8,0.75µM,2,,sd,1,value,false
+c6.pzfx,1,Table0,2,,48,value,false,8,0.75µM,3,,n,3,value,false
+c6.pzfx,1,Table0,2,,48,value,false,9,0.35µM,1,,mean,30,value,false
+c6.pzfx,1,Table0,2,,48,value,false,9,0.35µM,2,,sd,3,value,false
+c6.pzfx,1,Table0,2,,48,value,false,9,0.35µM,3,,n,3,value,false
+c6.pzfx,1,Table0,2,,48,value,false,10,0.1µM,1,,mean,25.4,value,false
+c6.pzfx,1,Table0,2,,48,value,false,10,0.1µM,2,,sd,2.5,value,false
+c6.pzfx,1,Table0,2,,48,value,false,10,0.1µM,3,,n,3,value,false
+c6.pzfx,1,Table0,2,,48,value,false,11,0.05µM,1,,mean,20.8567,value,false
+c6.pzfx,1,Table0,2,,48,value,false,11,0.05µM,2,,sd,0.02,value,false
+c6.pzfx,1,Table0,2,,48,value,false,11,0.05µM,3,,n,3,value,false
+c6.pzfx,1,Table0,3,,72,value,false,1,100µM,1,,mean,100,value,false
+c6.pzfx,1,Table0,3,,72,value,false,1,100µM,2,,sd,5,value,false
+c6.pzfx,1,Table0,3,,72,value,false,1,100µM,3,,n,3,value,false
+c6.pzfx,1,Table0,3,,72,value,false,2,50µM,1,,mean,98.92533,value,false
+c6.pzfx,1,Table0,3,,72,value,false,2,50µM,2,,sd,4.2,value,false
+c6.pzfx,1,Table0,3,,72,value,false,2,50µM,3,,n,3,value,false
+c6.pzfx,1,Table0,3,,72,value,false,3,25µM,1,,mean,92.69091,value,false
+c6.pzfx,1,Table0,3,,72,value,false,3,25µM,2,,sd,3,value,false
+c6.pzfx,1,Table0,3,,72,value,false,3,25µM,3,,n,3,value,false
+c6.pzfx,1,Table0,3,,72,value,false,4,12.5µM,1,,mean,85.14749,value,false
+c6.pzfx,1,Table0,3,,72,value,false,4,12.5µM,2,,sd,2,value,false
+c6.pzfx,1,Table0,3,,72,value,false,4,12.5µM,3,,n,3,value,false
+c6.pzfx,1,Table0,3,,72,value,false,5,6.25µM,1,,mean,82.92972,value,false
+c6.pzfx,1,Table0,3,,72,value,false,5,6.25µM,2,,sd,2,value,false
+c6.pzfx,1,Table0,3,,72,value,false,5,6.25µM,3,,n,3,value,false
+c6.pzfx,1,Table0,3,,72,value,false,6,3.12µM,1,,mean,77.27002,value,false
+c6.pzfx,1,Table0,3,,72,value,false,6,3.12µM,2,,sd,3,value,false
+c6.pzfx,1,Table0,3,,72,value,false,6,3.12µM,3,,n,3,value,false
+c6.pzfx,1,Table0,3,,72,value,false,7,1.5µM,1,,mean,73.60823,value,false
+c6.pzfx,1,Table0,3,,72,value,false,7,1.5µM,2,,sd,6,value,false
+c6.pzfx,1,Table0,3,,72,value,false,7,1.5µM,3,,n,3,value,false
+c6.pzfx,1,Table0,3,,72,value,false,8,0.75µM,1,,mean,69.765,value,false
+c6.pzfx,1,Table0,3,,72,value,false,8,0.75µM,2,,sd,2,value,false
+c6.pzfx,1,Table0,3,,72,value,false,8,0.75µM,3,,n,3,value,false
+c6.pzfx,1,Table0,3,,72,value,false,9,0.35µM,1,,mean,65.6543,value,false
+c6.pzfx,1,Table0,3,,72,value,false,9,0.35µM,2,,sd,3,value,false
+c6.pzfx,1,Table0,3,,72,value,false,9,0.35µM,3,,n,3,value,false
+c6.pzfx,1,Table0,3,,72,value,false,10,0.1µM,1,,mean,60.7345,value,false
+c6.pzfx,1,Table0,3,,72,value,false,10,0.1µM,2,,sd,2,value,false
+c6.pzfx,1,Table0,3,,72,value,false,10,0.1µM,3,,n,3,value,false
+c6.pzfx,1,Table0,3,,72,value,false,11,0.05µM,1,,mean,54,value,false
+c6.pzfx,1,Table0,3,,72,value,false,11,0.05µM,2,,sd,1.5,value,false
+c6.pzfx,1,Table0,3,,72,value,false,11,0.05µM,3,,n,3,value,false
+c7.pzfx,1,Table0,1,,24,value,false,1,100µM,1,,mean,88.987,value,false
+c7.pzfx,1,Table0,1,,24,value,false,1,100µM,2,,sd,4,value,false
+c7.pzfx,1,Table0,1,,24,value,false,1,100µM,3,,n,3,value,false
+c7.pzfx,1,Table0,1,,24,value,false,2,50µM,1,,mean,81.668,value,false
+c7.pzfx,1,Table0,1,,24,value,false,2,50µM,2,,sd,2,value,false
+c7.pzfx,1,Table0,1,,24,value,false,2,50µM,3,,n,3,value,false
+c7.pzfx,1,Table0,1,,24,value,false,3,25µM,1,,mean,77.23,value,false
+c7.pzfx,1,Table0,1,,24,value,false,3,25µM,2,,sd,2,value,false
+c7.pzfx,1,Table0,1,,24,value,false,3,25µM,3,,n,3,value,false
+c7.pzfx,1,Table0,1,,24,value,false,4,12.5µM,1,,mean,71.1681,value,false
+c7.pzfx,1,Table0,1,,24,value,false,4,12.5µM,2,,sd,3,value,false
+c7.pzfx,1,Table0,1,,24,value,false,4,12.5µM,3,,n,3,value,false
+c7.pzfx,1,Table0,1,,24,value,false,5,6.25µM,1,,mean,60.08345,value,false
+c7.pzfx,1,Table0,1,,24,value,false,5,6.25µM,2,,sd,1,value,false
+c7.pzfx,1,Table0,1,,24,value,false,5,6.25µM,3,,n,3,value,false
+c7.pzfx,1,Table0,1,,24,value,false,6,3.12µM,1,,mean,56,value,false
+c7.pzfx,1,Table0,1,,24,value,false,6,3.12µM,2,,sd,4,value,false
+c7.pzfx,1,Table0,1,,24,value,false,6,3.12µM,3,,n,3,value,false
+c7.pzfx,1,Table0,1,,24,value,false,7,1.5µM,1,,mean,40.16134,value,false
+c7.pzfx,1,Table0,1,,24,value,false,7,1.5µM,2,,sd,4,value,false
+c7.pzfx,1,Table0,1,,24,value,false,7,1.5µM,3,,n,3,value,false
+c7.pzfx,1,Table0,1,,24,value,false,8,0.75µM,1,,mean,37.4612,value,false
+c7.pzfx,1,Table0,1,,24,value,false,8,0.75µM,2,,sd,2,value,false
+c7.pzfx,1,Table0,1,,24,value,false,8,0.75µM,3,,n,3,value,false
+c7.pzfx,1,Table0,1,,24,value,false,9,0.35µM,1,,mean,17.332,value,false
+c7.pzfx,1,Table0,1,,24,value,false,9,0.35µM,2,,sd,4,value,false
+c7.pzfx,1,Table0,1,,24,value,false,9,0.35µM,3,,n,3,value,false
+c7.pzfx,1,Table0,1,,24,value,false,10,0.1µM,1,,mean,13.667,value,false
+c7.pzfx,1,Table0,1,,24,value,false,10,0.1µM,2,,sd,3,value,false
+c7.pzfx,1,Table0,1,,24,value,false,10,0.1µM,3,,n,3,value,false
+c7.pzfx,1,Table0,1,,24,value,false,11,0.05µM,1,,mean,10.1,value,false
+c7.pzfx,1,Table0,1,,24,value,false,11,0.05µM,2,,sd,1,value,false
+c7.pzfx,1,Table0,1,,24,value,false,11,0.05µM,3,,n,3,value,false
+c7.pzfx,1,Table0,2,,48,value,false,1,100µM,1,,mean,96.487,value,false
+c7.pzfx,1,Table0,2,,48,value,false,1,100µM,2,,sd,3,value,false
+c7.pzfx,1,Table0,2,,48,value,false,1,100µM,3,,n,3,value,false
+c7.pzfx,1,Table0,2,,48,value,false,2,50µM,1,,mean,91.1337,value,false
+c7.pzfx,1,Table0,2,,48,value,false,2,50µM,2,,sd,4,value,false
+c7.pzfx,1,Table0,2,,48,value,false,2,50µM,3,,n,3,value,false
+c7.pzfx,1,Table0,2,,48,value,false,3,25µM,1,,mean,90,value,false
+c7.pzfx,1,Table0,2,,48,value,false,3,25µM,2,,sd,4,value,false
+c7.pzfx,1,Table0,2,,48,value,false,3,25µM,3,,n,3,value,false
+c7.pzfx,1,Table0,2,,48,value,false,4,12.5µM,1,,mean,83.69441,value,false
+c7.pzfx,1,Table0,2,,48,value,false,4,12.5µM,2,,sd,3,value,false
+c7.pzfx,1,Table0,2,,48,value,false,4,12.5µM,3,,n,3,value,false
+c7.pzfx,1,Table0,2,,48,value,false,5,6.25µM,1,,mean,71.15133,value,false
+c7.pzfx,1,Table0,2,,48,value,false,5,6.25µM,2,,sd,3,value,false
+c7.pzfx,1,Table0,2,,48,value,false,5,6.25µM,3,,n,3,value,false
+c7.pzfx,1,Table0,2,,48,value,false,6,3.12µM,1,,mean,62,value,false
+c7.pzfx,1,Table0,2,,48,value,false,6,3.12µM,2,,sd,2,value,false
+c7.pzfx,1,Table0,2,,48,value,false,6,3.12µM,3,,n,3,value,false
+c7.pzfx,1,Table0,2,,48,value,false,7,1.5µM,1,,mean,56.38346,value,false
+c7.pzfx,1,Table0,2,,48,value,false,7,1.5µM,2,,sd,1,value,false
+c7.pzfx,1,Table0,2,,48,value,false,7,1.5µM,3,,n,3,value,false
+c7.pzfx,1,Table0,2,,48,value,false,8,0.75µM,1,,mean,52.532,value,false
+c7.pzfx,1,Table0,2,,48,value,false,8,0.75µM,2,,sd,3,value,false
+c7.pzfx,1,Table0,2,,48,value,false,8,0.75µM,3,,n,3,value,false
+c7.pzfx,1,Table0,2,,48,value,false,9,0.35µM,1,,mean,46.4,value,false
+c7.pzfx,1,Table0,2,,48,value,false,9,0.35µM,2,,sd,5,value,false
+c7.pzfx,1,Table0,2,,48,value,false,9,0.35µM,3,,n,3,value,false
+c7.pzfx,1,Table0,2,,48,value,false,10,0.1µM,1,,mean,40.16,value,false
+c7.pzfx,1,Table0,2,,48,value,false,10,0.1µM,2,,sd,2.5,value,false
+c7.pzfx,1,Table0,2,,48,value,false,10,0.1µM,3,,n,3,value,false
+c7.pzfx,1,Table0,2,,48,value,false,11,0.05µM,1,,mean,30.32078,value,false
+c7.pzfx,1,Table0,2,,48,value,false,11,0.05µM,2,,sd,3,value,false
+c7.pzfx,1,Table0,2,,48,value,false,11,0.05µM,3,,n,3,value,false
+c7.pzfx,1,Table0,3,,72,value,false,1,100µM,1,,mean,100,value,false
+c7.pzfx,1,Table0,3,,72,value,false,1,100µM,2,,sd,2,value,false
+c7.pzfx,1,Table0,3,,72,value,false,1,100µM,3,,n,3,value,false
+c7.pzfx,1,Table0,3,,72,value,false,2,50µM,1,,mean,100,value,false
+c7.pzfx,1,Table0,3,,72,value,false,2,50µM,2,,sd,1,value,false
+c7.pzfx,1,Table0,3,,72,value,false,2,50µM,3,,n,3,value,false
+c7.pzfx,1,Table0,3,,72,value,false,3,25µM,1,,mean,100,value,false
+c7.pzfx,1,Table0,3,,72,value,false,3,25µM,2,,sd,2,value,false
+c7.pzfx,1,Table0,3,,72,value,false,3,25µM,3,,n,3,value,false
+c7.pzfx,1,Table0,3,,72,value,false,4,12.5µM,1,,mean,95.1723,value,false
+c7.pzfx,1,Table0,3,,72,value,false,4,12.5µM,2,,sd,4,value,false
+c7.pzfx,1,Table0,3,,72,value,false,4,12.5µM,3,,n,3,value,false
+c7.pzfx,1,Table0,3,,72,value,false,5,6.25µM,1,,mean,90.342,value,false
+c7.pzfx,1,Table0,3,,72,value,false,5,6.25µM,2,,sd,4,value,false
+c7.pzfx,1,Table0,3,,72,value,false,5,6.25µM,3,,n,3,value,false
+c7.pzfx,1,Table0,3,,72,value,false,6,3.12µM,1,,mean,87.9201,value,false
+c7.pzfx,1,Table0,3,,72,value,false,6,3.12µM,2,,sd,5,value,false
+c7.pzfx,1,Table0,3,,72,value,false,6,3.12µM,3,,n,3,value,false
+c7.pzfx,1,Table0,3,,72,value,false,7,1.5µM,1,,mean,80.3987,value,false
+c7.pzfx,1,Table0,3,,72,value,false,7,1.5µM,2,,sd,3.5,value,false
+c7.pzfx,1,Table0,3,,72,value,false,7,1.5µM,3,,n,3,value,false
+c7.pzfx,1,Table0,3,,72,value,false,8,0.75µM,1,,mean,75.1098,value,false
+c7.pzfx,1,Table0,3,,72,value,false,8,0.75µM,2,,sd,5,value,false
+c7.pzfx,1,Table0,3,,72,value,false,8,0.75µM,3,,n,3,value,false
+c7.pzfx,1,Table0,3,,72,value,false,9,0.35µM,1,,mean,69.0087,value,false
+c7.pzfx,1,Table0,3,,72,value,false,9,0.35µM,2,,sd,3,value,false
+c7.pzfx,1,Table0,3,,72,value,false,9,0.35µM,3,,n,3,value,false
+c7.pzfx,1,Table0,3,,72,value,false,10,0.1µM,1,,mean,65.7023,value,false
+c7.pzfx,1,Table0,3,,72,value,false,10,0.1µM,2,,sd,2,value,false
+c7.pzfx,1,Table0,3,,72,value,false,10,0.1µM,3,,n,3,value,false
+c7.pzfx,1,Table0,3,,72,value,false,11,0.05µM,1,,mean,50.33,value,false
+c7.pzfx,1,Table0,3,,72,value,false,11,0.05µM,2,,sd,4,value,false
+c7.pzfx,1,Table0,3,,72,value,false,11,0.05µM,3,,n,3,value,false
+viability.pzfx,1,Table40,1,,10000,value,false,1,Abs,1,,replicate,"0,298",value,false
+viability.pzfx,1,Table40,1,,10000,value,false,1,Abs,2,,replicate,"0,32",value,false
+viability.pzfx,1,Table40,1,,10000,value,false,1,Abs,3,,replicate,"0,271",value,false
+viability.pzfx,1,Table40,2,,8000,value,false,1,Abs,1,,replicate,"0,226",value,false
+viability.pzfx,1,Table40,2,,8000,value,false,1,Abs,2,,replicate,"0,257",value,false
+viability.pzfx,1,Table40,2,,8000,value,false,1,Abs,3,,replicate,"0,229",value,false
+viability.pzfx,1,Table40,3,,5000,value,false,1,Abs,1,,replicate,"0,17",value,false
+viability.pzfx,1,Table40,3,,5000,value,false,1,Abs,2,,replicate,"0,157",value,false
+viability.pzfx,1,Table40,3,,5000,value,false,1,Abs,3,,replicate,"0,132",value,false
+viability.pzfx,1,Table40,4,,4000,value,false,1,Abs,1,,replicate,"0,153",value,false
+viability.pzfx,1,Table40,4,,4000,value,false,1,Abs,2,,replicate,"0,129",value,false
+viability.pzfx,1,Table40,4,,4000,value,false,1,Abs,3,,replicate,"0,132",value,false
+viability.pzfx,1,Table40,5,,2500,value,false,1,Abs,1,,replicate,"0,118",value,false
+viability.pzfx,1,Table40,5,,2500,value,false,1,Abs,2,,replicate,"0,105",value,false
+viability.pzfx,1,Table40,5,,2500,value,false,1,Abs,3,,replicate,"0,092",value,false
+viability.pzfx,1,Table40,6,,2000,value,false,1,Abs,1,,replicate,"0,096",value,false
+viability.pzfx,1,Table40,6,,2000,value,false,1,Abs,2,,replicate,"0,095",value,false
+viability.pzfx,1,Table40,6,,2000,value,false,1,Abs,3,,replicate,"0,09",value,false
+viability.pzfx,1,Table40,7,,1000,value,false,1,Abs,1,,replicate,"0,069",value,false
+viability.pzfx,1,Table40,7,,1000,value,false,1,Abs,2,,replicate,"0,073",value,false
+viability.pzfx,1,Table40,7,,1000,value,false,1,Abs,3,,replicate,"0,07",value,false
+viability.pzfx,2,Table38,1,MC,0,value,false,1,4000 cells / well,1,,replicate,"0,148",value,false
+viability.pzfx,2,Table38,1,MC,0,value,false,1,4000 cells / well,2,,replicate,"0,184",value,false
+viability.pzfx,2,Table38,1,MC,0,value,false,1,4000 cells / well,3,,replicate,"0,134",value,false
+viability.pzfx,2,Table38,1,MC,0,value,false,2,8000 cells / well,1,,replicate,"0,234",value,false
+viability.pzfx,2,Table38,1,MC,0,value,false,2,8000 cells / well,2,,replicate,"0,255",value,false
+viability.pzfx,2,Table38,1,MC,0,value,false,2,8000 cells / well,3,,replicate,"0,172",value,false
+viability.pzfx,2,Table38,2,DMSO 0.5%,0,value,false,1,4000 cells / well,1,,replicate,"0,128",value,false
+viability.pzfx,2,Table38,2,DMSO 0.5%,0,value,false,1,4000 cells / well,2,,replicate,"0,148",value,false
+viability.pzfx,2,Table38,2,DMSO 0.5%,0,value,false,1,4000 cells / well,3,,replicate,"0,134",value,false
+viability.pzfx,2,Table38,2,DMSO 0.5%,0,value,false,2,8000 cells / well,1,,replicate,"0,195",value,false
+viability.pzfx,2,Table38,2,DMSO 0.5%,0,value,false,2,8000 cells / well,2,,replicate,"0,214",value,false
+viability.pzfx,2,Table38,2,DMSO 0.5%,0,value,false,2,8000 cells / well,3,,replicate,"0,226",value,false
+viability.pzfx,2,Table38,3,10,1,value,false,1,4000 cells / well,1,,replicate,"0,101",value,false
+viability.pzfx,2,Table38,3,10,1,value,false,1,4000 cells / well,2,,replicate,"0,147",value,false
+viability.pzfx,2,Table38,3,10,1,value,false,1,4000 cells / well,3,,replicate,"0,087",value,false
+viability.pzfx,2,Table38,3,10,1,value,false,2,8000 cells / well,1,,replicate,"0,132",value,false
+viability.pzfx,2,Table38,3,10,1,value,false,2,8000 cells / well,2,,replicate,"0,144",value,false
+viability.pzfx,2,Table38,3,10,1,value,false,2,8000 cells / well,3,,replicate,"0,143",value,false
+viability.pzfx,2,Table38,4,30,"1,47712",value,false,1,4000 cells / well,1,,replicate,"0,112",value,false
+viability.pzfx,2,Table38,4,30,"1,47712",value,false,1,4000 cells / well,2,,replicate,"0,143",value,false
+viability.pzfx,2,Table38,4,30,"1,47712",value,false,1,4000 cells / well,3,,replicate,"0,092",value,false
+viability.pzfx,2,Table38,4,30,"1,47712",value,false,2,8000 cells / well,1,,replicate,"0,182",value,false
+viability.pzfx,2,Table38,4,30,"1,47712",value,false,2,8000 cells / well,2,,replicate,"0,186",value,false
+viability.pzfx,2,Table38,4,30,"1,47712",value,false,2,8000 cells / well,3,,replicate,"0,266",value,false
+viability.pzfx,2,Table38,5,50,"1,69897",value,false,1,4000 cells / well,1,,replicate,"0,105",value,false
+viability.pzfx,2,Table38,5,50,"1,69897",value,false,1,4000 cells / well,2,,replicate,"0,153",value,false
+viability.pzfx,2,Table38,5,50,"1,69897",value,false,1,4000 cells / well,3,,replicate,"0,103",value,false
+viability.pzfx,2,Table38,5,50,"1,69897",value,false,2,8000 cells / well,1,,replicate,"0,125",value,false
+viability.pzfx,2,Table38,5,50,"1,69897",value,false,2,8000 cells / well,2,,replicate,"0,131",value,false
+viability.pzfx,2,Table38,5,50,"1,69897",value,false,2,8000 cells / well,3,,replicate,"0,149",value,false
+viability.pzfx,3,Table39,1,MC,0,value,false,1,4000 cells / well,1,,replicate,"0,271",value,false
+viability.pzfx,3,Table39,1,MC,0,value,false,1,4000 cells / well,2,,replicate,"0,242",value,false
+viability.pzfx,3,Table39,1,MC,0,value,false,1,4000 cells / well,3,,replicate,"0,22",value,false
+viability.pzfx,3,Table39,1,MC,0,value,false,2,8000 cells / well,1,,replicate,"0,29",value,false
+viability.pzfx,3,Table39,1,MC,0,value,false,2,8000 cells / well,2,,replicate,"0,36",value,false
+viability.pzfx,3,Table39,1,MC,0,value,false,2,8000 cells / well,3,,replicate,"0,309",value,false
+viability.pzfx,3,Table39,2,DMSO 0.5%,0,value,false,1,4000 cells / well,1,,replicate,"0,185",value,false
+viability.pzfx,3,Table39,2,DMSO 0.5%,0,value,false,1,4000 cells / well,2,,replicate,"0,181",value,false
+viability.pzfx,3,Table39,2,DMSO 0.5%,0,value,false,1,4000 cells / well,3,,replicate,"0,134",value,false
+viability.pzfx,3,Table39,2,DMSO 0.5%,0,value,false,2,8000 cells / well,1,,replicate,"0,233",value,false
+viability.pzfx,3,Table39,2,DMSO 0.5%,0,value,false,2,8000 cells / well,2,,replicate,"0,201",value,false
+viability.pzfx,3,Table39,2,DMSO 0.5%,0,value,false,2,8000 cells / well,3,,replicate,"0,202",value,false
+viability.pzfx,3,Table39,3,10,1,value,false,1,4000 cells / well,1,,replicate,"0,109",value,false
+viability.pzfx,3,Table39,3,10,1,value,false,1,4000 cells / well,2,,replicate,"0,103",value,false
+viability.pzfx,3,Table39,3,10,1,value,false,1,4000 cells / well,3,,replicate,"0,09",value,false
+viability.pzfx,3,Table39,3,10,1,value,false,2,8000 cells / well,1,,replicate,"0,119",value,false
+viability.pzfx,3,Table39,3,10,1,value,false,2,8000 cells / well,2,,replicate,"0,097",value,false
+viability.pzfx,3,Table39,3,10,1,value,false,2,8000 cells / well,3,,replicate,"0,093",value,false
+viability.pzfx,3,Table39,4,30,"1,47712",value,false,1,4000 cells / well,1,,replicate,"0,221",value,false
+viability.pzfx,3,Table39,4,30,"1,47712",value,false,1,4000 cells / well,2,,replicate,"0,171",value,false
+viability.pzfx,3,Table39,4,30,"1,47712",value,false,1,4000 cells / well,3,,replicate,"0,151",value,false
+viability.pzfx,3,Table39,4,30,"1,47712",value,false,2,8000 cells / well,1,,replicate,"0,189",value,false
+viability.pzfx,3,Table39,4,30,"1,47712",value,false,2,8000 cells / well,2,,replicate,"0,15",value,false
+viability.pzfx,3,Table39,4,30,"1,47712",value,false,2,8000 cells / well,3,,replicate,"0,137",value,false
+viability.pzfx,3,Table39,5,50,"1,69897",value,false,1,4000 cells / well,1,,replicate,"0,082",value,false
+viability.pzfx,3,Table39,5,50,"1,69897",value,false,1,4000 cells / well,2,,replicate,"0,101",value,false
+viability.pzfx,3,Table39,5,50,"1,69897",value,false,1,4000 cells / well,3,,replicate,"0,077",value,false
+viability.pzfx,3,Table39,5,50,"1,69897",value,false,2,8000 cells / well,1,,replicate,"0,076",value,false
+viability.pzfx,3,Table39,5,50,"1,69897",value,false,2,8000 cells / well,2,,replicate,"0,083",value,false
+viability.pzfx,3,Table39,5,50,"1,69897",value,false,2,8000 cells / well,3,,replicate,"0,079",value,false
+viability.pzfx,4,Table43,1,,0,value,false,1,MC,1,,replicate,4000,value,false
+viability.pzfx,4,Table43,1,,0,value,false,1,MC,2,,replicate,4000,value,false
+viability.pzfx,4,Table43,1,,0,value,false,1,MC,3,,replicate,4000,value,false
+viability.pzfx,4,Table43,1,,0,value,false,2,DMSO 0.5%,1,,replicate,4000,value,false
+viability.pzfx,4,Table43,1,,0,value,false,2,DMSO 0.5%,2,,replicate,4000,value,false
+viability.pzfx,4,Table43,1,,0,value,false,2,DMSO 0.5%,3,,replicate,4000,value,false
+viability.pzfx,4,Table43,1,,0,value,false,3,4b 10 uM,1,,replicate,4000,value,false
+viability.pzfx,4,Table43,1,,0,value,false,3,4b 10 uM,2,,replicate,4000,value,false
+viability.pzfx,4,Table43,1,,0,value,false,3,4b 10 uM,3,,replicate,4000,value,false
+viability.pzfx,4,Table43,1,,0,value,false,4,4b 30 uM,1,,replicate,4000,value,false
+viability.pzfx,4,Table43,1,,0,value,false,4,4b 30 uM,2,,replicate,4000,value,false
+viability.pzfx,4,Table43,1,,0,value,false,4,4b 30 uM,3,,replicate,4000,value,false
+viability.pzfx,4,Table43,1,,0,value,false,5,4b 50 uM,1,,replicate,4000,value,false
+viability.pzfx,4,Table43,1,,0,value,false,5,4b 50 uM,2,,replicate,4000,value,false
+viability.pzfx,4,Table43,1,,0,value,false,5,4b 50 uM,3,,replicate,4000,value,false
+viability.pzfx,4,Table43,2,,24,value,false,1,MC,1,,replicate,"4308,59217",value,false
+viability.pzfx,4,Table43,2,,24,value,false,1,MC,2,,replicate,"5760,79064",value,false
+viability.pzfx,4,Table43,2,,24,value,false,1,MC,3,,replicate,"3743,84833",value,false
+viability.pzfx,4,Table43,2,,24,value,false,2,DMSO 0.5%,1,,replicate,"3501,81525",value,false
+viability.pzfx,4,Table43,2,,24,value,false,2,DMSO 0.5%,2,,replicate,"4308,59217",value,false
+viability.pzfx,4,Table43,2,,24,value,false,2,DMSO 0.5%,3,,replicate,"3743,84833",value,false
+viability.pzfx,4,Table43,2,,24,value,false,3,4b 10 uM,1,,replicate,"4268,25333",value,false
+viability.pzfx,4,Table43,2,,24,value,false,3,4b 10 uM,2,,replicate,"4106,89794",value,false
+viability.pzfx,4,Table43,2,,24,value,false,3,4b 10 uM,3,,replicate,"4510,28641",value,false
+viability.pzfx,4,Table43,2,,24,value,false,4,4b 30 uM,1,,replicate,"2412,6664",value,false
+viability.pzfx,4,Table43,2,,24,value,false,4,4b 30 uM,2,,replicate,"2856,39371",value,false
+viability.pzfx,4,Table43,2,,24,value,false,4,4b 30 uM,3,,replicate,"2574,02178",value,false
+viability.pzfx,4,Table43,2,,24,value,false,5,4b 50 uM,1,,replicate,"1847,92255",value,false
+viability.pzfx,4,Table43,2,,24,value,false,5,4b 50 uM,2,,replicate,"2049,61678",value,false
+viability.pzfx,4,Table43,2,,24,value,false,5,4b 50 uM,3,,replicate,"2493,34409",value,false
+viability.pzfx,4,Table43,3,,48,value,false,1,MC,1,,replicate,"9270,27027",value,false
+viability.pzfx,4,Table43,3,,48,value,false,1,MC,2,,replicate,"8100,44373",value,false
+viability.pzfx,4,Table43,3,,48,value,false,1,MC,3,,replicate,"7212,98911",value,false
+viability.pzfx,4,Table43,3,,48,value,false,2,DMSO 0.5%,1,,replicate,"5801,12949",value,false
+viability.pzfx,4,Table43,3,,48,value,false,2,DMSO 0.5%,2,,replicate,"5639,7741",value,false
+viability.pzfx,4,Table43,3,,48,value,false,2,DMSO 0.5%,3,,replicate,"3743,84833",value,false
+viability.pzfx,4,Table43,3,,48,value,false,3,4b 10 uM,1,,replicate,"7253,32795",value,false
+viability.pzfx,4,Table43,3,,48,value,false,3,4b 10 uM,2,,replicate,"5236,38564",value,false
+viability.pzfx,4,Table43,3,,48,value,false,3,4b 10 uM,3,,replicate,"4429,60871",value,false
+viability.pzfx,4,Table43,3,,48,value,false,4,4b 30 uM,1,,replicate,"2735,37717",value,false
+viability.pzfx,4,Table43,3,,48,value,false,4,4b 30 uM,2,,replicate,"2493,34409",value,false
+viability.pzfx,4,Table43,3,,48,value,false,4,4b 30 uM,3,,replicate,"1968,93909",value,false
+viability.pzfx,4,Table43,3,,48,value,false,5,4b 50 uM,1,,replicate,"1646,22832",value,false
+viability.pzfx,4,Table43,3,,48,value,false,5,4b 50 uM,2,,replicate,"2412,6664",value,false
+viability.pzfx,4,Table43,3,,48,value,false,5,4b 50 uM,3,,replicate,"1444,53409",value,false
+viability.pzfx,5,Table44,1,,0,value,false,1,MC,1,,replicate,8000,value,false
+viability.pzfx,5,Table44,1,,0,value,false,1,MC,2,,replicate,8000,value,false
+viability.pzfx,5,Table44,1,,0,value,false,1,MC,3,,replicate,8000,value,false
+viability.pzfx,5,Table44,1,,0,value,false,2,DMSO 0.5%,1,,replicate,8000,value,false
+viability.pzfx,5,Table44,1,,0,value,false,2,DMSO 0.5%,2,,replicate,8000,value,false
+viability.pzfx,5,Table44,1,,0,value,false,2,DMSO 0.5%,3,,replicate,8000,value,false
+viability.pzfx,5,Table44,1,,0,value,false,3,4b 10 uM,1,,replicate,8000,value,false
+viability.pzfx,5,Table44,1,,0,value,false,3,4b 10 uM,2,,replicate,8000,value,false
+viability.pzfx,5,Table44,1,,0,value,false,3,4b 10 uM,3,,replicate,8000,value,false
+viability.pzfx,5,Table44,1,,0,value,false,4,4b 30 uM,1,,replicate,8000,value,false
+viability.pzfx,5,Table44,1,,0,value,false,4,4b 30 uM,2,,replicate,8000,value,false
+viability.pzfx,5,Table44,1,,0,value,false,4,4b 30 uM,3,,replicate,8000,value,false
+viability.pzfx,5,Table44,1,,0,value,false,5,4b 50 uM,1,,replicate,8000,value,false
+viability.pzfx,5,Table44,1,,0,value,false,5,4b 50 uM,2,,replicate,8000,value,false
+viability.pzfx,5,Table44,1,,0,value,false,5,4b 50 uM,3,,replicate,8000,value,false
+viability.pzfx,5,Table44,2,,24,value,false,1,MC,1,,replicate,"7777,73296",value,false
+viability.pzfx,5,Table44,2,,24,value,false,1,MC,2,,replicate,"8624,84873",value,false
+viability.pzfx,5,Table44,2,,24,value,false,1,MC,3,,replicate,"5276,72449",value,false
+viability.pzfx,5,Table44,2,,24,value,false,2,DMSO 0.5%,1,,replicate,"6204,51795",value,false
+viability.pzfx,5,Table44,2,,24,value,false,2,DMSO 0.5%,2,,replicate,"6970,95603",value,false
+viability.pzfx,5,Table44,2,,24,value,false,2,DMSO 0.5%,3,,replicate,"7455,02219",value,false
+viability.pzfx,5,Table44,2,,24,value,false,3,4b 10 uM,1,,replicate,"5680,11295",value,false
+viability.pzfx,5,Table44,2,,24,value,false,3,4b 10 uM,2,,replicate,"5841,46833",value,false
+viability.pzfx,5,Table44,2,,24,value,false,3,4b 10 uM,3,,replicate,"9068,57604",value,false
+viability.pzfx,5,Table44,2,,24,value,false,4,4b 30 uM,1,,replicate,"3663,17063",value,false
+viability.pzfx,5,Table44,2,,24,value,false,4,4b 30 uM,2,,replicate,"4147,23679",value,false
+viability.pzfx,5,Table44,2,,24,value,false,4,4b 30 uM,3,,replicate,"4106,89794",value,false
+viability.pzfx,5,Table44,2,,24,value,false,5,4b 50 uM,1,,replicate,"3380,79871",value,false
+viability.pzfx,5,Table44,2,,24,value,false,5,4b 50 uM,2,,replicate,"3622,83179",value,false
+viability.pzfx,5,Table44,2,,24,value,false,5,4b 50 uM,3,,replicate,"4348,93102",value,false
+viability.pzfx,5,Table44,3,,48,value,false,1,MC,1,,replicate,"10036,7084",value,false
+viability.pzfx,5,Table44,3,,48,value,false,1,MC,2,,replicate,"12860,4276",value,false
+viability.pzfx,5,Table44,3,,48,value,false,1,MC,3,,replicate,"10803,1464",value,false
+viability.pzfx,5,Table44,3,,48,value,false,2,DMSO 0.5%,1,,replicate,"7737,39411",value,false
+viability.pzfx,5,Table44,3,,48,value,false,2,DMSO 0.5%,2,,replicate,"6446,55103",value,false
+viability.pzfx,5,Table44,3,,48,value,false,2,DMSO 0.5%,3,,replicate,"6486,88987",value,false
+viability.pzfx,5,Table44,3,,48,value,false,3,4b 10 uM,1,,replicate,"3138,76563",value,false
+viability.pzfx,5,Table44,3,,48,value,false,3,4b 10 uM,2,,replicate,"2251,31101",value,false
+viability.pzfx,5,Table44,3,,48,value,false,3,4b 10 uM,3,,replicate,"2089,95563",value,false
+viability.pzfx,5,Table44,3,,48,value,false,4,4b 30 uM,1,,replicate,"5962,48487",value,false
+viability.pzfx,5,Table44,3,,48,value,false,4,4b 30 uM,2,,replicate,"4389,26987",value,false
+viability.pzfx,5,Table44,3,,48,value,false,4,4b 30 uM,3,,replicate,"3864,86486",value,false
+viability.pzfx,5,Table44,3,,48,value,false,5,4b 50 uM,1,,replicate,"1404,19524",value,false
+viability.pzfx,5,Table44,3,,48,value,false,5,4b 50 uM,2,,replicate,"1686,56716",value,false
+viability.pzfx,5,Table44,3,,48,value,false,5,4b 50 uM,3,,replicate,"1525,21178",value,false
+viability.pzfx,8,Table59,1,,0,value,false,1,MC,1,,replicate,0,value,false
+viability.pzfx,8,Table59,1,,0,value,false,1,MC,2,,replicate,0,value,false
+viability.pzfx,8,Table59,1,,0,value,false,1,MC,3,,replicate,0,value,false
+viability.pzfx,8,Table59,1,,0,value,false,2,DMSO 0.5%,1,,replicate,0,value,false
+viability.pzfx,8,Table59,1,,0,value,false,2,DMSO 0.5%,2,,replicate,0,value,false
+viability.pzfx,8,Table59,1,,0,value,false,2,DMSO 0.5%,3,,replicate,0,value,false
+viability.pzfx,8,Table59,1,,0,value,false,3,4b 10 uM,1,,replicate,0,value,false
+viability.pzfx,8,Table59,1,,0,value,false,3,4b 10 uM,2,,replicate,0,value,false
+viability.pzfx,8,Table59,1,,0,value,false,3,4b 10 uM,3,,replicate,0,value,false
+viability.pzfx,8,Table59,1,,0,value,false,4,4b 30 uM,1,,replicate,0,value,false
+viability.pzfx,8,Table59,1,,0,value,false,4,4b 30 uM,2,,replicate,0,value,false
+viability.pzfx,8,Table59,1,,0,value,false,4,4b 30 uM,3,,replicate,0,value,false
+viability.pzfx,8,Table59,1,,0,value,false,5,4b 50 uM,1,,replicate,0,value,false
+viability.pzfx,8,Table59,1,,0,value,false,5,4b 50 uM,2,,replicate,0,value,false
+viability.pzfx,8,Table59,1,,0,value,false,5,4b 50 uM,3,,replicate,0,value,false
+viability.pzfx,8,Table59,2,,24,value,false,1,MC,1,,replicate,"110,822919",value,false
+viability.pzfx,8,Table59,2,,24,value,false,1,MC,2,,replicate,"161,754303",value,false
+viability.pzfx,8,Table59,2,,24,value,false,1,MC,3,,replicate,"91,0162697",value,false
+viability.pzfx,8,Table59,2,,24,value,false,2,DMSO 0.5%,1,,replicate,"82,5277057",value,false
+viability.pzfx,8,Table59,2,,24,value,false,2,DMSO 0.5%,2,,replicate,"110,822919",value,false
+viability.pzfx,8,Table59,2,,24,value,false,2,DMSO 0.5%,3,,replicate,"91,0162697",value,false
+viability.pzfx,8,Table59,2,,24,value,false,3,4b 10 uM,1,,replicate,"109,408158",value,false
+viability.pzfx,8,Table59,2,,24,value,false,3,4b 10 uM,2,,replicate,"103,749116",value,false
+viability.pzfx,8,Table59,2,,24,value,false,3,4b 10 uM,3,,replicate,"117,896722",value,false
+viability.pzfx,8,Table59,2,,24,value,false,4,4b 30 uM,1,,replicate,"44,3291676",value,false
+viability.pzfx,8,Table59,2,,24,value,false,4,4b 30 uM,2,,replicate,"59,891535",value,false
+viability.pzfx,8,Table59,2,,24,value,false,4,4b 30 uM,3,,replicate,"49,9882103",value,false
+viability.pzfx,8,Table59,2,,24,value,false,5,4b 50 uM,1,,replicate,"24,5225183",value,false
+viability.pzfx,8,Table59,2,,24,value,false,5,4b 50 uM,2,,replicate,"31,5963216",value,false
+viability.pzfx,8,Table59,2,,24,value,false,5,4b 50 uM,3,,replicate,"47,158689",value,false
+viability.pzfx,8,Table59,3,,48,value,false,1,MC,1,,replicate,"217,332735",value,false
+viability.pzfx,8,Table59,3,,48,value,false,1,MC,2,,replicate,"191,288729",value,false
+viability.pzfx,8,Table59,3,,48,value,false,1,MC,3,,replicate,"171,531208",value,false
+viability.pzfx,8,Table59,3,,48,value,false,2,DMSO 0.5%,1,,replicate,"140,098788",value,false
+viability.pzfx,8,Table59,3,,48,value,false,2,DMSO 0.5%,2,,replicate,"136,506511",value,false
+viability.pzfx,8,Table59,3,,48,value,false,2,DMSO 0.5%,3,,replicate,"94,2972609",value,false
+viability.pzfx,8,Table59,3,,48,value,false,3,4b 10 uM,1,,replicate,"172,429277",value,false
+viability.pzfx,8,Table59,3,,48,value,false,3,4b 10 uM,2,,replicate,"127,525819",value,false
+viability.pzfx,8,Table59,3,,48,value,false,3,4b 10 uM,3,,replicate,"109,564436",value,false
+viability.pzfx,8,Table59,3,,48,value,false,4,4b 30 uM,1,,replicate,"71,8455321",value,false
+viability.pzfx,8,Table59,3,,48,value,false,4,4b 30 uM,2,,replicate,"66,4571172",value,false
+viability.pzfx,8,Table59,3,,48,value,false,4,4b 30 uM,3,,replicate,"54,7822182",value,false
+viability.pzfx,8,Table59,3,,48,value,false,5,4b 50 uM,1,,replicate,"47,597665",value,false
+viability.pzfx,8,Table59,3,,48,value,false,5,4b 50 uM,2,,replicate,"64,6609789",value,false
+viability.pzfx,8,Table59,3,,48,value,false,5,4b 50 uM,3,,replicate,"43,1073193",value,false
+viability-ic50.pzfx,1,Table0,1,,1,value,false,1,,1,,replicate,"0,29",value,false
+viability-ic50.pzfx,1,Table0,1,,1,value,false,1,,2,,replicate,"0,305",value,false
+viability-ic50.pzfx,1,Table0,1,,1,value,false,1,,3,,replicate,"0,368",value,false
+viability-ic50.pzfx,1,Table0,2,,"1,397940009",value,false,1,,1,,replicate,"0,317",value,false
+viability-ic50.pzfx,1,Table0,2,,"1,397940009",value,false,1,,2,,replicate,"0,436",value,false
+viability-ic50.pzfx,1,Table0,2,,"1,397940009",value,false,1,,3,,replicate,"0,31",value,false
+viability-ic50.pzfx,1,Table0,3,,"1,698970004",value,false,1,,1,,replicate,"0,293",value,false
+viability-ic50.pzfx,1,Table0,3,,"1,698970004",value,false,1,,2,,replicate,"0,426",value,false
+viability-ic50.pzfx,1,Table0,3,,"1,698970004",value,false,1,,3,,replicate,"0,324",value,false
+viability-ic50.pzfx,1,Table0,4,,"1,875061263",value,false,1,,1,,replicate,"0,268",value,false
+viability-ic50.pzfx,1,Table0,4,,"1,875061263",value,false,1,,2,,replicate,"0,327",value,false
+viability-ic50.pzfx,1,Table0,4,,"1,875061263",value,false,1,,3,,replicate,"0,28",value,false
+viability-ic50.pzfx,1,Table0,5,,2,value,false,1,,1,,replicate,"0,128",value,false
+viability-ic50.pzfx,1,Table0,5,,2,value,false,1,,2,,replicate,"0,154",value,false
+viability-ic50.pzfx,1,Table0,5,,2,value,false,1,,3,,replicate,"0,096",value,false
+viability-ic50.pzfx,1,Table0,6,,"2,176091259",value,false,1,,1,,replicate,"0,083",value,false
+viability-ic50.pzfx,1,Table0,6,,"2,176091259",value,false,1,,2,,replicate,"0,102",value,false
+viability-ic50.pzfx,1,Table0,6,,"2,176091259",value,false,1,,3,,replicate,"0,087",value,false
+viability-ic50.pzfx,1,Table0,7,,"2,301029996",value,false,1,,1,,replicate,"0,107",value,false
+viability-ic50.pzfx,1,Table0,7,,"2,301029996",value,false,1,,2,,replicate,"0,142",value,false
+viability-ic50.pzfx,1,Table0,7,,"2,301029996",value,false,1,,3,,replicate,"0,124",value,false
+viability-ic50.pzfx,2,Table1,1,,1,value,false,1,,1,,replicate,"0,17",value,false
+viability-ic50.pzfx,2,Table1,1,,1,value,false,1,,2,,replicate,"0,144",value,false
+viability-ic50.pzfx,2,Table1,1,,1,value,false,1,,3,,replicate,"0,173",value,false
+viability-ic50.pzfx,2,Table1,2,,"1,397940009",value,false,1,,1,,replicate,"0,157",value,false
+viability-ic50.pzfx,2,Table1,2,,"1,397940009",value,false,1,,2,,replicate,"0,259",value,false
+viability-ic50.pzfx,2,Table1,2,,"1,397940009",value,false,1,,3,,replicate,"0,233",value,false
+viability-ic50.pzfx,2,Table1,3,,"1,698970004",value,false,1,,1,,replicate,"0,152",value,false
+viability-ic50.pzfx,2,Table1,3,,"1,698970004",value,false,1,,2,,replicate,"0,201",value,false
+viability-ic50.pzfx,2,Table1,3,,"1,698970004",value,false,1,,3,,replicate,"0,205",value,false
+viability-ic50.pzfx,2,Table1,4,,"1,875061263",value,false,1,,1,,replicate,"0,118",value,false
+viability-ic50.pzfx,2,Table1,4,,"1,875061263",value,false,1,,2,,replicate,"0,199",value,false
+viability-ic50.pzfx,2,Table1,4,,"1,875061263",value,false,1,,3,,replicate,"0,176",value,false
+viability-ic50.pzfx,2,Table1,5,,2,value,false,1,,1,,replicate,"0,062",value,false
+viability-ic50.pzfx,2,Table1,5,,2,value,false,1,,2,,replicate,"0,069",value,false
+viability-ic50.pzfx,2,Table1,5,,2,value,false,1,,3,,replicate,"0,066",value,false
+viability-ic50.pzfx,2,Table1,6,,"2,176091259",value,false,1,,1,,replicate,"0,067",value,false
+viability-ic50.pzfx,2,Table1,6,,"2,176091259",value,false,1,,2,,replicate,"0,063",value,false
+viability-ic50.pzfx,2,Table1,6,,"2,176091259",value,false,1,,3,,replicate,"0,101",value,false
+viability-ic50.pzfx,2,Table1,7,,"2,301029996",value,false,1,,1,,replicate,"0,066",value,false
+viability-ic50.pzfx,2,Table1,7,,"2,301029996",value,false,1,,2,,replicate,"0,058",value,false
+viability-ic50.pzfx,2,Table1,7,,"2,301029996",value,false,1,,3,,replicate,"0,06",value,false
+viability-ic50.pzfx,3,Table2,1,,1,value,false,1,,1,,replicate,"0,719",value,false
+viability-ic50.pzfx,3,Table2,1,,1,value,false,1,,2,,replicate,"0,787",value,false
+viability-ic50.pzfx,3,Table2,1,,1,value,false,1,,3,,replicate,"0,749",value,false
+viability-ic50.pzfx,3,Table2,2,,"1,397940009",value,false,1,,1,,replicate,"0,703",value,false
+viability-ic50.pzfx,3,Table2,2,,"1,397940009",value,false,1,,2,,replicate,"0,868",value,false
+viability-ic50.pzfx,3,Table2,2,,"1,397940009",value,false,1,,3,,replicate,"0,774",value,false
+viability-ic50.pzfx,3,Table2,3,,"1,698970004",value,false,1,,1,,replicate,"0,732",value,false
+viability-ic50.pzfx,3,Table2,3,,"1,698970004",value,false,1,,2,,replicate,"0,733",value,false
+viability-ic50.pzfx,3,Table2,3,,"1,698970004",value,false,1,,3,,replicate,"0,613",value,false
+viability-ic50.pzfx,3,Table2,4,,"1,875061263",value,false,1,,1,,replicate,"0,474",value,false
+viability-ic50.pzfx,3,Table2,4,,"1,875061263",value,false,1,,2,,replicate,"0,537",value,false
+viability-ic50.pzfx,3,Table2,4,,"1,875061263",value,false,1,,3,,replicate,"0,451",value,false
+viability-ic50.pzfx,3,Table2,5,,2,value,false,1,,1,,replicate,"0,082",value,false
+viability-ic50.pzfx,3,Table2,5,,2,value,false,1,,2,,replicate,"0,081",value,false
+viability-ic50.pzfx,3,Table2,5,,2,value,false,1,,3,,replicate,"0,076",value,false
+viability-ic50.pzfx,3,Table2,6,,"2,176091259",value,false,1,,1,,replicate,"0,085",value,false
+viability-ic50.pzfx,3,Table2,6,,"2,176091259",value,false,1,,2,,replicate,"0,087",value,false
+viability-ic50.pzfx,3,Table2,6,,"2,176091259",value,false,1,,3,,replicate,"0,078",value,false
+viability-ic50.pzfx,3,Table2,7,,"2,301029996",value,false,1,,1,,replicate,"0,108",value,false
+viability-ic50.pzfx,3,Table2,7,,"2,301029996",value,false,1,,2,,replicate,"0,108",value,false
+viability-ic50.pzfx,3,Table2,7,,"2,301029996",value,false,1,,3,,replicate,,empty,false
+viability-ic50.pzfx,4,Table28,1,,1,value,false,1,,1,,replicate,"0,29",value,false
+viability-ic50.pzfx,4,Table28,1,,1,value,false,1,,2,,replicate,"0,305",value,false
+viability-ic50.pzfx,4,Table28,1,,1,value,false,2,,1,,replicate,"0,368",value,false
+viability-ic50.pzfx,4,Table28,1,,1,value,false,2,,2,,replicate,,empty,false
+viability-ic50.pzfx,4,Table28,2,,"1,397940009",value,false,1,,1,,replicate,"0,317",value,false
+viability-ic50.pzfx,4,Table28,2,,"1,397940009",value,false,1,,2,,replicate,"0,436",value,false
+viability-ic50.pzfx,4,Table28,2,,"1,397940009",value,false,2,,1,,replicate,"0,31",value,false
+viability-ic50.pzfx,4,Table28,2,,"1,397940009",value,false,2,,2,,replicate,,empty,false
+viability-ic50.pzfx,4,Table28,3,,"1,698970004",value,false,1,,1,,replicate,"0,293",value,false
+viability-ic50.pzfx,4,Table28,3,,"1,698970004",value,false,1,,2,,replicate,"0,426",value,false
+viability-ic50.pzfx,4,Table28,3,,"1,698970004",value,false,2,,1,,replicate,"0,324",value,false
+viability-ic50.pzfx,4,Table28,3,,"1,698970004",value,false,2,,2,,replicate,,empty,false
+viability-ic50.pzfx,4,Table28,4,,"1,875061263",value,false,1,,1,,replicate,"0,268",value,false
+viability-ic50.pzfx,4,Table28,4,,"1,875061263",value,false,1,,2,,replicate,"0,327",value,false
+viability-ic50.pzfx,4,Table28,4,,"1,875061263",value,false,2,,1,,replicate,"0,28",value,false
+viability-ic50.pzfx,4,Table28,4,,"1,875061263",value,false,2,,2,,replicate,,empty,false
+viability-ic50.pzfx,4,Table28,5,,2,value,false,1,,1,,replicate,"0,128",value,false
+viability-ic50.pzfx,4,Table28,5,,2,value,false,1,,2,,replicate,"0,154",value,false
+viability-ic50.pzfx,4,Table28,5,,2,value,false,2,,1,,replicate,"0,096",value,false
+viability-ic50.pzfx,4,Table28,5,,2,value,false,2,,2,,replicate,,empty,false
+viability-ic50.pzfx,4,Table28,6,,"2,176091259",value,false,1,,1,,replicate,"0,083",value,false
+viability-ic50.pzfx,4,Table28,6,,"2,176091259",value,false,1,,2,,replicate,"0,102",value,false
+viability-ic50.pzfx,4,Table28,6,,"2,176091259",value,false,2,,1,,replicate,"0,087",value,false
+viability-ic50.pzfx,4,Table28,6,,"2,176091259",value,false,2,,2,,replicate,,empty,false
+viability-ic50.pzfx,5,Table33,1,,1,value,false,1,,1,,replicate,"87,8220141",value,false
+viability-ic50.pzfx,5,Table33,1,,1,value,false,1,,2,,replicate,"93,676815",value,false
+viability-ic50.pzfx,5,Table33,1,,1,value,false,1,,3,,replicate,"118,266979",value,false
+viability-ic50.pzfx,5,Table33,2,,"1,39794001",value,false,1,,1,,replicate,"98,3606557",value,false
+viability-ic50.pzfx,5,Table33,2,,"1,39794001",value,false,1,,2,,replicate,"144,808743",value,false
+viability-ic50.pzfx,5,Table33,2,,"1,39794001",value,false,1,,3,,replicate,"95,6284153",value,false
+viability-ic50.pzfx,5,Table33,3,,"1,69897",value,false,1,,1,,replicate,"88,9929742",value,false
+viability-ic50.pzfx,5,Table33,3,,"1,69897",value,false,1,,2,,replicate,"140,905543",value,false
+viability-ic50.pzfx,5,Table33,3,,"1,69897",value,false,1,,3,,replicate,"101,092896",value,false
+viability-ic50.pzfx,5,Table33,4,,"1,87506126",value,false,1,,1,,replicate,"79,2349727",value,false
+viability-ic50.pzfx,5,Table33,4,,"1,87506126",value,false,1,,2,,replicate,"102,263856",value,false
+viability-ic50.pzfx,5,Table33,4,,"1,87506126",value,false,1,,3,,replicate,"83,9188134",value,false
+viability-ic50.pzfx,5,Table33,5,,2,value,false,1,,1,,replicate,"24,5901639",value,false
+viability-ic50.pzfx,5,Table33,5,,2,value,false,1,,2,,replicate,"34,7384856",value,false
+viability-ic50.pzfx,5,Table33,5,,2,value,false,1,,3,,replicate,"12,0999219",value,false
+viability-ic50.pzfx,5,Table33,6,,"2,17609126",value,false,1,,1,,replicate,"16,3934426",value,false
+viability-ic50.pzfx,5,Table33,6,,"2,17609126",value,false,1,,2,,replicate,"30,0546448",value,false
+viability-ic50.pzfx,5,Table33,6,,"2,17609126",value,false,1,,3,,replicate,"23,0288837",value,false

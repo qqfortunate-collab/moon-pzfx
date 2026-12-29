@@ -1,0 +1,24 @@
+# MoonBit build output and installed modules
+/_build/
+/target/
+/.mooncakes/
+
+# Private inputs, local exports and untouched source downloads
+/.local/
+/out/
+*.[pP][zZ][fF][xX]
+*.[pP][rR][iI][sS][mM]
+*.[pP][zZ][fF]
+!/fixtures/tables/c1.pzfx
+!/fixtures/tables/c3.pzfx
+!/fixtures/tables/c6.pzfx
+!/fixtures/tables/c7.pzfx
+!/fixtures/tables/viability.pzfx
+!/fixtures/tables/viability-ic50.pzfx
+!/fixtures/synthetic/edge.pzfx
+
+# Local settings
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db

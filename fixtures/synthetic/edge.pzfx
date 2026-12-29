@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GraphPadPrismFile xmlns="http://graphpad.com/prism/Prism.htm" PrismXMLVersion="5.00">
+  <TableSequence>
+    <Ref ID="Table2"/><Ref ID="Table1"/><Ref ID="Table3"/>
+    <Ref ID="Table4"/><Ref ID="Table5"/><Ref ID="Table6"/><Ref ID="Table7"/>
+  </TableSequence>
+  <Table ID="Table1" TableType="XY" XFormat="numbers" YFormat="SD">
+    <Title>Shared</Title>
+    <XColumn Subcolumns="1"><Subcolumn><d>1</d><d>2</d></Subcolumn></XColumn>
+    <YColumn Subcolumns="2">
+      <Title><B>A</B>, "B"</Title>
+      <Subcolumn><d Excluded="0">5.00</d><d Excluded="1">7</d></Subcolumn>
+      <Subcolumn><d>0.1</d></Subcolumn>
+    </YColumn>
+  </Table>
+  <Table ID="Table2" TableType="XY" XFormat="numbers" YFormat="SE">
+    <Title>Shared</Title>
+    <XColumn Subcolumns="1"><Subcolumn><d Excluded="true">1</d><d>2</d></Subcolumn></XColumn>
+    <YColumn Subcolumns="2">
+      <Subcolumn><d Excluded="false">0</d><d>8</d></Subcolumn>
+      <Subcolumn><d/><d Excluded="true">0,2</d></Subcolumn>
+    </YColumn>
+  </Table>
+  <Table ID="Table3" TableType="XY" XFormat="numbers" YFormat="SEN">
+    <Title>Mean, SEM, N</Title>
+    <XColumn Subcolumns="1"><Subcolumn><d>1</d></Subcolumn></XColumn>
+    <YColumn Subcolumns="3">
+      <Subcolumn><d>8</d></Subcolumn>
+      <Subcolumn><d>0.4</d></Subcolumn>
+      <Subcolumn><d>6</d></Subcolumn>
+    </YColumn>
+  </Table>
+  <Table ID="Table4" TableType="XY" XFormat="numbers" YFormat="SEM">
+    <Title>Unknown format</Title>
+    <XColumn Subcolumns="1"><Subcolumn><d>1</d></Subcolumn></XColumn>
+    <YColumn Subcolumns="2"><Subcolumn><d>8</d></Subcolumn><Subcolumn><d>0.4</d></Subcolumn></YColumn>
+  </Table>
+  <Table ID="Table5" TableType="XY" XFormat="numbers" YFormat="SDN">
+    <Title>Missing N column</Title>
+    <XColumn Subcolumns="1"><Subcolumn><d>1</d></Subcolumn></XColumn>
+    <YColumn Subcolumns="3"><Subcolumn><d>8</d></Subcolumn><Subcolumn><d>0.4</d></Subcolumn></YColumn>
+  </Table>
+  <Table ID="Table6" TableType="XY" XFormat="numbers" YFormat="replicates" Replicates="1">
+    <Title>Conflicting X values</Title>
+    <XColumn Subcolumns="1"><Subcolumn><d>1</d></Subcolumn></XColumn>
+    <XAdvancedColumn Version="1" Subcolumns="1"><Subcolumn><d>2</d></Subcolumn></XAdvancedColumn>
+    <YColumn Subcolumns="1"><Subcolumn><d>3</d></Subcolumn></YColumn>
+  </Table>
+  <Table ID="Table7" TableType="XY" XFormat="numbers" YFormat="replicates" Replicates="1">
+    <Title>Invalid flag</Title>
+    <XColumn Subcolumns="1"><Subcolumn><d>1</d></Subcolumn></XColumn>
+    <YColumn Subcolumns="1"><Subcolumn><d Excluded="maybe">3</d></Subcolumn></YColumn>
+  </Table>
+</GraphPadPrismFile>

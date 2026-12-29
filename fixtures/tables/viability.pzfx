@@ -1,0 +1,644 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0"><GraphPadPrismFile xmlns="http://graphpad.com/prism/Prism.htm" PrismXMLVersion="5.00">
+<TableSequence>
+
+<Ref ID="Table40" Selected="1"/>
+<Ref ID="Table38"/>
+<Ref ID="Table39"/>
+<Ref ID="Table43"/>
+<Ref ID="Table44"/>
+<Ref ID="Table53"/>
+<Ref ID="Table54"/>
+<Ref ID="Table59"/>
+</TableSequence>
+<Table ID="Table40" XFormat="numbers" YFormat="replicates" Replicates="3" TableType="XY" EVFormat="AsteriskAfterNumber">
+<Title>Calibration Curve</Title>
+<XColumn Width="114" Subcolumns="1" Decimals="0">
+<Title>Cell / well</Title>
+<Subcolumn>
+<d>10000</d>
+<d>8000</d>
+<d>5000</d>
+<d>4000</d>
+<d>2500</d>
+<d>2000</d>
+<d>1000</d>
+</Subcolumn>
+</XColumn>
+<XAdvancedColumn Version="1" Width="114" Decimals="0" Subcolumns="1">
+<Title>Cell / well</Title>
+<Subcolumn>
+<d>10000</d>
+<d>8000</d>
+<d>5000</d>
+<d>4000</d>
+<d>2500</d>
+<d>2000</d>
+<d>1000</d>
+</Subcolumn>
+</XAdvancedColumn>
+<YColumn Width="273" Decimals="3" Subcolumns="3">
+<Title>Abs</Title>
+<Subcolumn>
+<d>0,298</d>
+<d>0,226</d>
+<d>0,17</d>
+<d>0,153</d>
+<d>0,118</d>
+<d>0,096</d>
+<d>0,069</d>
+</Subcolumn>
+<Subcolumn>
+<d>0,32</d>
+<d>0,257</d>
+<d>0,157</d>
+<d>0,129</d>
+<d>0,105</d>
+<d>0,095</d>
+<d>0,073</d>
+</Subcolumn>
+<Subcolumn>
+<d>0,271</d>
+<d>0,229</d>
+<d>0,132</d>
+<d>0,132</d>
+<d>0,092</d>
+<d>0,09</d>
+<d>0,07</d>
+</Subcolumn>
+</YColumn>
+</Table>
+<Table ID="Table38" XFormat="numbers" YFormat="replicates" Replicates="3" TableType="XY" EVFormat="AsteriskAfterNumber">
+<Title>Cell Viability 24H</Title>
+<RowTitlesColumn Width="89">
+<Subcolumn>
+<d>MC</d>
+<d>DMSO 0.5%</d>
+<d>10</d>
+<d>30</d>
+<d>50</d>
+</Subcolumn>
+</RowTitlesColumn>
+<XColumn Width="109" Subcolumns="1" Decimals="5">
+<Title/>
+<Subcolumn>
+<d>0</d>
+<d>0</d>
+<d>1</d>
+<d>1,47712</d>
+<d>1,69897</d>
+</Subcolumn>
+</XColumn>
+<XAdvancedColumn Version="1" Width="109" Decimals="5" Subcolumns="1">
+<Title/>
+<Subcolumn>
+<d>0</d>
+<d>0</d>
+<d>1</d>
+<d>1,47712</d>
+<d>1,69897</d>
+</Subcolumn>
+</XAdvancedColumn>
+<YColumn Width="273" Decimals="4" Subcolumns="3">
+<Title>4000 cells / well</Title>
+<Subcolumn>
+<d>0,148</d>
+<d>0,128</d>
+<d>0,101</d>
+<d>0,112</d>
+<d>0,105</d>
+</Subcolumn>
+<Subcolumn>
+<d>0,184</d>
+<d>0,148</d>
+<d>0,147</d>
+<d>0,143</d>
+<d>0,153</d>
+</Subcolumn>
+<Subcolumn>
+<d>0,134</d>
+<d>0,134</d>
+<d>0,087</d>
+<d>0,092</d>
+<d>0,103</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="273" Decimals="3" Subcolumns="3">
+<Title>8000 cells / well</Title>
+<Subcolumn>
+<d>0,234</d>
+<d>0,195</d>
+<d>0,132</d>
+<d>0,182</d>
+<d>0,125</d>
+</Subcolumn>
+<Subcolumn>
+<d>0,255</d>
+<d>0,214</d>
+<d>0,144</d>
+<d>0,186</d>
+<d>0,131</d>
+</Subcolumn>
+<Subcolumn>
+<d>0,172</d>
+<d>0,226</d>
+<d>0,143</d>
+<d>0,266</d>
+<d>0,149</d>
+</Subcolumn>
+</YColumn>
+</Table>
+<Table ID="Table39" XFormat="numbers" YFormat="replicates" Replicates="3" TableType="XY" EVFormat="AsteriskAfterNumber">
+<Title>Cell Viability 48H</Title>
+<RowTitlesColumn Width="84">
+<Subcolumn>
+<d>MC</d>
+<d>DMSO 0.5%</d>
+<d>10</d>
+<d>30</d>
+<d>50</d>
+</Subcolumn>
+</RowTitlesColumn>
+<XColumn Width="84" Subcolumns="1" Decimals="5">
+<Title/>
+<Subcolumn>
+<d>0</d>
+<d>0</d>
+<d>1</d>
+<d>1,47712</d>
+<d>1,69897</d>
+</Subcolumn>
+</XColumn>
+<XAdvancedColumn Version="1" Width="84" Decimals="5" Subcolumns="1">
+<Title/>
+<Subcolumn>
+<d>0</d>
+<d>0</d>
+<d>1</d>
+<d>1,47712</d>
+<d>1,69897</d>
+</Subcolumn>
+</XAdvancedColumn>
+<YColumn Width="273" Decimals="3" Subcolumns="3">
+<Title>4000 cells / well</Title>
+<Subcolumn>
+<d>0,271</d>
+<d>0,185</d>
+<d>0,109</d>
+<d>0,221</d>
+<d>0,082</d>
+</Subcolumn>
+<Subcolumn>
+<d>0,242</d>
+<d>0,181</d>
+<d>0,103</d>
+<d>0,171</d>
+<d>0,101</d>
+</Subcolumn>
+<Subcolumn>
+<d>0,22</d>
+<d>0,134</d>
+<d>0,09</d>
+<d>0,151</d>
+<d>0,077</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="267" Decimals="3" Subcolumns="3">
+<Title>8000 cells / well</Title>
+<Subcolumn>
+<d>0,29</d>
+<d>0,233</d>
+<d>0,119</d>
+<d>0,189</d>
+<d>0,076</d>
+</Subcolumn>
+<Subcolumn>
+<d>0,36</d>
+<d>0,201</d>
+<d>0,097</d>
+<d>0,15</d>
+<d>0,083</d>
+</Subcolumn>
+<Subcolumn>
+<d>0,309</d>
+<d>0,202</d>
+<d>0,093</d>
+<d>0,137</d>
+<d>0,079</d>
+</Subcolumn>
+</YColumn>
+</Table>
+<Table ID="Table43" XFormat="numbers" YFormat="replicates" Replicates="3" TableType="XY" EVFormat="AsteriskAfterNumber">
+<Title>Viability Assay 4000</Title>
+<XColumn Width="84" Subcolumns="1" Decimals="0">
+<Title/>
+<Subcolumn>
+<d>0</d>
+<d>24</d>
+<d>48</d>
+</Subcolumn>
+</XColumn>
+<XAdvancedColumn Version="1" Width="84" Decimals="0" Subcolumns="1">
+<Title/>
+<Subcolumn>
+<d>0</d>
+<d>24</d>
+<d>48</d>
+</Subcolumn>
+</XAdvancedColumn>
+<YColumn Width="273" Decimals="8" Subcolumns="3">
+<Title>MC</Title>
+<Subcolumn>
+<d>4000</d>
+<d>4308,59217</d>
+<d>9270,27027</d>
+</Subcolumn>
+<Subcolumn>
+<d>4000</d>
+<d>5760,79064</d>
+<d>8100,44373</d>
+</Subcolumn>
+<Subcolumn>
+<d>4000</d>
+<d>3743,84833</d>
+<d>7212,98911</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="297" Decimals="8" Subcolumns="3">
+<Title>DMSO 0.5%</Title>
+<Subcolumn>
+<d>4000</d>
+<d>3501,81525</d>
+<d>5801,12949</d>
+</Subcolumn>
+<Subcolumn>
+<d>4000</d>
+<d>4308,59217</d>
+<d>5639,7741</d>
+</Subcolumn>
+<Subcolumn>
+<d>4000</d>
+<d>3743,84833</d>
+<d>3743,84833</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="273" Decimals="8" Subcolumns="3">
+<Title>4b 10 uM</Title>
+<Subcolumn>
+<d>4000</d>
+<d>4268,25333</d>
+<d>7253,32795</d>
+</Subcolumn>
+<Subcolumn>
+<d>4000</d>
+<d>4106,89794</d>
+<d>5236,38564</d>
+</Subcolumn>
+<Subcolumn>
+<d>4000</d>
+<d>4510,28641</d>
+<d>4429,60871</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="273" Decimals="8" Subcolumns="3">
+<Title>4b 30 uM</Title>
+<Subcolumn>
+<d>4000</d>
+<d>2412,6664</d>
+<d>2735,37717</d>
+</Subcolumn>
+<Subcolumn>
+<d>4000</d>
+<d>2856,39371</d>
+<d>2493,34409</d>
+</Subcolumn>
+<Subcolumn>
+<d>4000</d>
+<d>2574,02178</d>
+<d>1968,93909</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="273" Decimals="8" Subcolumns="3">
+<Title><TextAlign align="Center">4b 50 uM</TextAlign></Title>
+<Subcolumn>
+<d>4000</d>
+<d>1847,92255</d>
+<d>1646,22832</d>
+</Subcolumn>
+<Subcolumn>
+<d>4000</d>
+<d>2049,61678</d>
+<d>2412,6664</d>
+</Subcolumn>
+<Subcolumn>
+<d>4000</d>
+<d>2493,34409</d>
+<d>1444,53409</d>
+</Subcolumn>
+</YColumn>
+</Table>
+<Table ID="Table44" XFormat="numbers" YFormat="replicates" Replicates="3" TableType="XY" EVFormat="AsteriskAfterNumber">
+<Title>Viability Assay 8000</Title>
+<XColumn Width="114" Subcolumns="1" Decimals="0">
+<Title/>
+<Subcolumn>
+<d>0</d>
+<d>24</d>
+<d>48</d>
+</Subcolumn>
+</XColumn>
+<XAdvancedColumn Version="1" Width="114" Decimals="0" Subcolumns="1">
+<Title/>
+<Subcolumn>
+<d>0</d>
+<d>24</d>
+<d>48</d>
+</Subcolumn>
+</XAdvancedColumn>
+<YColumn Width="432" Decimals="8" Subcolumns="3">
+<Title>MC</Title>
+<Subcolumn>
+<d>8000</d>
+<d>7777,73296</d>
+<d>10036,7084</d>
+</Subcolumn>
+<Subcolumn>
+<d>8000</d>
+<d>8624,84873</d>
+<d>12860,4276</d>
+</Subcolumn>
+<Subcolumn>
+<d>8000</d>
+<d>5276,72449</d>
+<d>10803,1464</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="402" Decimals="8" Subcolumns="3">
+<Title>DMSO 0.5%</Title>
+<Subcolumn>
+<d>8000</d>
+<d>6204,51795</d>
+<d>7737,39411</d>
+</Subcolumn>
+<Subcolumn>
+<d>8000</d>
+<d>6970,95603</d>
+<d>6446,55103</d>
+</Subcolumn>
+<Subcolumn>
+<d>8000</d>
+<d>7455,02219</d>
+<d>6486,88987</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="402" Decimals="8" Subcolumns="3">
+<Title>4b 10 uM</Title>
+<Subcolumn>
+<d>8000</d>
+<d>5680,11295</d>
+<d>3138,76563</d>
+</Subcolumn>
+<Subcolumn>
+<d>8000</d>
+<d>5841,46833</d>
+<d>2251,31101</d>
+</Subcolumn>
+<Subcolumn>
+<d>8000</d>
+<d>9068,57604</d>
+<d>2089,95563</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="402" Decimals="8" Subcolumns="3">
+<Title>4b 30 uM</Title>
+<Subcolumn>
+<d>8000</d>
+<d>3663,17063</d>
+<d>5962,48487</d>
+</Subcolumn>
+<Subcolumn>
+<d>8000</d>
+<d>4147,23679</d>
+<d>4389,26987</d>
+</Subcolumn>
+<Subcolumn>
+<d>8000</d>
+<d>4106,89794</d>
+<d>3864,86486</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="402" Decimals="8" Subcolumns="3">
+<Title>4b 50 uM</Title>
+<Subcolumn>
+<d>8000</d>
+<d>3380,79871</d>
+<d>1404,19524</d>
+</Subcolumn>
+<Subcolumn>
+<d>8000</d>
+<d>3622,83179</d>
+<d>1686,56716</d>
+</Subcolumn>
+<Subcolumn>
+<d>8000</d>
+<d>4348,93102</d>
+<d>1525,21178</d>
+</Subcolumn>
+</YColumn>
+</Table>
+<Table ID="Table53" XFormat="none" TableType="OneWay" EVFormat="AsteriskAfterNumber">
+<Title>Viability Assay 4000 24H % Calculation P</Title>
+<YColumn Width="131" Decimals="8" Subcolumns="1">
+<Title>Control</Title>
+<Subcolumn>
+<d>110,822919</d>
+<d>161,754303</d>
+<d>91,0162697</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="134" Decimals="8" Subcolumns="1">
+<Title>DMSO</Title>
+<Subcolumn>
+<d>82,5277057</d>
+<d>110,822919</d>
+<d>91,0162697</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="134" Decimals="8" Subcolumns="1">
+<Title>10 uM</Title>
+<Subcolumn>
+<d>109,408158</d>
+<d>103,749116</d>
+<d>117,896722</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="134" Decimals="8" Subcolumns="1">
+<Title>30 uM</Title>
+<Subcolumn>
+<d>44,3291676</d>
+<d>59,891535</d>
+<d>49,9882103</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="134" Decimals="8" Subcolumns="1">
+<Title>50 uM</Title>
+<Subcolumn>
+<d>24,5225183</d>
+<d>31,5963216</d>
+<d>47,158689</d>
+</Subcolumn>
+</YColumn>
+</Table>
+<Table ID="Table54" XFormat="none" TableType="OneWay" EVFormat="AsteriskAfterNumber">
+<Title>Viability Assay 4000 48H % Calculation P</Title>
+<YColumn Width="124" Decimals="8" Subcolumns="1">
+<Title><TextAlign align="Center">Control</TextAlign></Title>
+<Subcolumn>
+<d>217,332735</d>
+<d>191,288729</d>
+<d>171,531208</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="124" Decimals="8" Subcolumns="1">
+<Title>DMSO</Title>
+<Subcolumn>
+<d>140,098788</d>
+<d>136,506511</d>
+<d>94,2972609</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="114" Decimals="6" Subcolumns="1">
+<Title><TextAlign align="Center">10 uM</TextAlign></Title>
+<Subcolumn>
+<d>172,429277</d>
+<d>127,525819</d>
+<d>109,564436</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="114" Decimals="7" Subcolumns="1">
+<Title><TextAlign align="Center">30 uM</TextAlign></Title>
+<Subcolumn>
+<d>71,8455321</d>
+<d>66,4571172</d>
+<d>54,7822182</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="114" Decimals="7" Subcolumns="1">
+<Title><TextAlign align="Center">50 uM</TextAlign></Title>
+<Subcolumn>
+<d>47,597665</d>
+<d>64,6609789</d>
+<d>43,1073193</d>
+</Subcolumn>
+</YColumn>
+</Table>
+<Table ID="Table59" XFormat="numbers" YFormat="replicates" Replicates="3" TableType="XY" EVFormat="AsteriskAfterNumber">
+<Title>Viability Assay 4000 % Viability</Title>
+<XColumn Width="114" Subcolumns="1" Decimals="0">
+<Title/>
+<Subcolumn>
+<d>0</d>
+<d>24</d>
+<d>48</d>
+</Subcolumn>
+</XColumn>
+<XAdvancedColumn Version="1" Width="114" Decimals="0" Subcolumns="1">
+<Title/>
+<Subcolumn>
+<d>0</d>
+<d>24</d>
+<d>48</d>
+</Subcolumn>
+</XAdvancedColumn>
+<YColumn Width="372" Decimals="8" Subcolumns="3">
+<Title><TextAlign align="Center">MC</TextAlign></Title>
+<Subcolumn>
+<d>0</d>
+<d>110,822919</d>
+<d>217,332735</d>
+</Subcolumn>
+<Subcolumn>
+<d>0</d>
+<d>161,754303</d>
+<d>191,288729</d>
+</Subcolumn>
+<Subcolumn>
+<d>0</d>
+<d>91,0162697</d>
+<d>171,531208</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="372" Decimals="8" Subcolumns="3">
+<Title><TextAlign align="Center">DMSO 0.5%</TextAlign></Title>
+<Subcolumn>
+<d>0</d>
+<d>82,5277057</d>
+<d>140,098788</d>
+</Subcolumn>
+<Subcolumn>
+<d>0</d>
+<d>110,822919</d>
+<d>136,506511</d>
+</Subcolumn>
+<Subcolumn>
+<d>0</d>
+<d>91,0162697</d>
+<d>94,2972609</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="372" Decimals="8" Subcolumns="3">
+<Title><TextAlign align="Center">4b 10 uM</TextAlign></Title>
+<Subcolumn>
+<d>0</d>
+<d>109,408158</d>
+<d>172,429277</d>
+</Subcolumn>
+<Subcolumn>
+<d>0</d>
+<d>103,749116</d>
+<d>127,525819</d>
+</Subcolumn>
+<Subcolumn>
+<d>0</d>
+<d>117,896722</d>
+<d>109,564436</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="342" Decimals="8" Subcolumns="3">
+<Title><TextAlign align="Center">4b 30 uM</TextAlign></Title>
+<Subcolumn>
+<d>0</d>
+<d>44,3291676</d>
+<d>71,8455321</d>
+</Subcolumn>
+<Subcolumn>
+<d>0</d>
+<d>59,891535</d>
+<d>66,4571172</d>
+</Subcolumn>
+<Subcolumn>
+<d>0</d>
+<d>49,9882103</d>
+<d>54,7822182</d>
+</Subcolumn>
+</YColumn>
+<YColumn Width="342" Decimals="8" Subcolumns="3">
+<Title><TextAlign align="Center">4b 50 uM</TextAlign></Title>
+<Subcolumn>
+<d>0</d>
+<d>24,5225183</d>
+<d>47,597665</d>
+</Subcolumn>
+<Subcolumn>
+<d>0</d>
+<d>31,5963216</d>
+<d>64,6609789</d>
+</Subcolumn>
+<Subcolumn>
+<d>0</d>
+<d>47,158689</d>
+<d>43,1073193</d>
+</Subcolumn>
+</YColumn>
+</Table>
+</GraphPadPrismFile></xsl:stylesheet>

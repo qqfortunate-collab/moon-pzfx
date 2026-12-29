@@ -1,0 +1,18 @@
+file,table_no,table_id,sequence_no,table_title,table_type,x_format,x_title,y_format,rows,series,width,roles,status,code,output_rows,empty_y,excluded_y
+c1.pzfx,1,Table0,1,Data 1,XY,numbers,Time (Hour),SDN,3,11,3,mean|sd|n,ok,,99,0,0
+c3.pzfx,1,Table0,1,Data 1,XY,numbers,Time (Hour),SDN,3,11,3,mean|sd|n,ok,,99,0,0
+c6.pzfx,1,Table0,1,Data 1,XY,numbers,Time (Hour),SDN,3,11,3,mean|sd|n,ok,,99,0,0
+c7.pzfx,1,Table0,1,Data 1,XY,numbers,Time (Hour),SDN,3,11,3,mean|sd|n,ok,,99,0,0
+viability.pzfx,1,Table40,1,Calibration Curve,XY,numbers,Cell / well,replicates,7,1,3,replicate|replicate|replicate,ok,,21,0,0
+viability.pzfx,2,Table38,2,Cell Viability 24H,XY,numbers,,replicates,5,2,3,replicate|replicate|replicate,ok,,30,0,0
+viability.pzfx,3,Table39,3,Cell Viability 48H,XY,numbers,,replicates,5,2,3,replicate|replicate|replicate,ok,,30,0,0
+viability.pzfx,4,Table43,4,Viability Assay 4000,XY,numbers,,replicates,3,5,3,replicate|replicate|replicate,ok,,45,0,0
+viability.pzfx,5,Table44,5,Viability Assay 8000,XY,numbers,,replicates,3,5,3,replicate|replicate|replicate,ok,,45,0,0
+viability.pzfx,6,Table53,6,Viability Assay 4000 24H % Calculation P,OneWay,none,,,3,5,1,,unsupported,UNSUPPORTED_TABLE_TYPE,0,,
+viability.pzfx,7,Table54,7,Viability Assay 4000 48H % Calculation P,OneWay,none,,,3,5,1,,unsupported,UNSUPPORTED_TABLE_TYPE,0,,
+viability.pzfx,8,Table59,8,Viability Assay 4000 % Viability,XY,numbers,,replicates,3,5,3,replicate|replicate|replicate,ok,,45,0,0
+viability-ic50.pzfx,1,Table0,1,Viab LME141 24H,XY,numbers,,replicates,7,1,3,replicate|replicate|replicate,ok,,21,0,0
+viability-ic50.pzfx,2,Table1,2,Viab LME141 48H,XY,numbers,,replicates,7,1,3,replicate|replicate|replicate,ok,,21,0,0
+viability-ic50.pzfx,3,Table2,3,Viab LME141 72H,XY,numbers,,replicates,7,1,3,replicate|replicate|replicate,ok,,21,1,0
+viability-ic50.pzfx,4,Table28,4,IC50 Viability Abs 24H,XY,numbers,,replicates,6,2,2,replicate|replicate,ok,,24,6,0
+viability-ic50.pzfx,5,Table33,5,IC50 Viability % 24H,XY,numbers,,replicates,6,1,3,replicate|replicate|replicate,ok,,18,0,0
