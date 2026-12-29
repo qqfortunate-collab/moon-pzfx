@@ -1,0 +1,41 @@
+name: Check moon-pzfx
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the official MoonBit toolchain
+        shell: bash
+        run: |
+          set -eo pipefail
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Check and build
+        run: |
+          moon version --all
+          moon update
+          moon check --target js --deny-warn
+          moon fmt --check
+          moon build --target js --release cmd/main --deny-warn
+      - name: Test library and CLI
+        run: |
+          moon test --target js --deny-warn
+          moon test . --target wasm-gc --deny-warn
+          python tests/acceptance.py

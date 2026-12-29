@@ -1,0 +1,94 @@
+# moon-pzfx
+
+在本地读取旧版 GraphPad Prism 的 `.pzfx` 文件，将数值 XY 表导出为 CSV 和 JSON。无需安装 GraphPad Prism。每张表都会列出处理结果，包括无法导出的表。项目独立开发，未获 GraphPad 官方背书。
+
+## 快速开始
+
+需要 [MoonBit 官方工具链](https://www.moonbitlang.com/download/) 和 [Node.js](https://nodejs.org/) 22.3 或更高版本，建议使用 Node.js 24。命令行使用 Node.js 内置文件接口，无需 npm 安装。首次构建会联网获取 [Milky2018/xml 0.6.1](https://mooncakes.io/docs/Milky2018/xml)（Apache-2.0）。数据解析和导出逻辑由 MoonBit 实现。
+
+在含 `moon.mod` 的项目根目录打开终端。第一次安装完成后如果找不到 `moon`，请重开终端。下面的命令适用于 PowerShell 和 Bash。
+
+```shell
+moon version --all
+node --version
+moon update
+moon check --target js --deny-warn
+moon build --target js --release cmd/main --deny-warn
+node _build/js/release/build/cmd/main/main.js fixtures/tables/c1.pzfx --out out/c1
+```
+
+示例应显示 1 张表、0 张跳过、99 个 Y 位置。打开 `out/c1` 里的三个文件查看结果。
+
+| 文件 | 如何读 |
+| --- | --- |
+| `tables.csv` | 每张表一行，说明类型、行列数、子列含义、处理状态和错误码 |
+| `cells.csv` | 每个 Y 位置一行。以文件、表序、行号、Y 列号和子列号定位。数字文本、空位和划除状态分别保存 |
+| `report.json` | 同时包含 `tables`、`cells` 和 `diagnostics`，可用于脚本或其他工具 |
+
+命令行只接收一个输入文件。路径含空格时用引号。输出目录可以新建，也可以已有，但不会覆盖同名文件。重复尝试请换一个输出目录。`--format` 支持 `csv`、`json` 或默认值 `both`。
+
+```shell
+node _build/js/release/build/cmd/main/main.js fixtures/tables/viability.pzfx --out out/partial --format json
+```
+
+这个示例的**预期退出码是 2**。输入含 8 张表，Table53 和 Table54 将在标准错误流中报告 `UNSUPPORTED_TABLE_TYPE`。其余 6 张表仍导出，共 216 个 Y 位置。退出码 0 表示全部表已导出，1 表示用法、输入或写入失败，2 表示存在跳过或无效的表。请根据诊断核实跳过的内容。
+
+如需用电子表格软件查看，建议按 UTF-8 导入 CSV，将 `x_raw` 与 `raw` 列指定为文本，避免程序自动改写精度或小数逗号。输出保留原始文本，请谨慎处理不可信文件中的公式式文本。
+
+## 作为库使用
+
+本地模块暂用 `local/moon-pzfx`，未发布到 Mooncakes。在同一工程的另一个包中可用 `import { "local/moon-pzfx" @pzfx }` 导入库。下例展示已读取 UTF-8 文本时的处理方式。
+
+```moonbit
+fn summarize(text : String) -> Unit {
+  match @pzfx.parse(text, file="demo.pzfx") {
+    Err(d) => println(d.describe())
+    Ok(r) => {
+      for d in r.diagnostics { println(d.describe()) }
+      println(r.tables_csv())
+    }
+  }
+}
+```
+
+成功时还可调用 `r.cells_csv()`、`r.json_text()`、`r.exit_code()`。大文件应预留足够内存。读取器把整个 XML 文档载入内存，导出也会构建完整的结果文本。
+
+## 从源码验证
+
+在快速开始的构建完成后运行以下命令。最后一项需要 Python 3.10 或更高版本，仅使用标准库；系统中命令名为 `python3` 时相应替换。
+
+```shell
+moon fmt --check
+moon test --target js --deny-warn
+moon test . --target wasm-gc --deny-warn
+python tests/acceptance.py
+```
+
+JS 测试覆盖库、命令行参数和样例。Wasm-GC 测试仅覆盖与平台无关的库。验收脚本从含中文和空格的临时目录调用构建好的命令行，逐格核对 CSV 和 JSON，并验证格式选择、文件错误、拒绝覆盖和 7 个边界用例。仅检查测试资料可运行 `python tests/acceptance.py --fixtures-only`。
+
+本机验证环境为 Windows x64、moon 0.1.20261218、moonc v1.0.0-rc3+59b6157b9、Node.js 24.22.1、Python 3.12.13。持续集成配置见 [ci.yml](.github/workflows/ci.yml)。
+
+## 为什么要区分三列数
+
+同一行里的三个数字可能是三次测量，也可能依次代表均值、标准差和样本量。仅按列数拆表会让导出的数据看起来正常，却改变了含义。读取器先检查文件中记录的列类型，再保留每个值的位置、标签和排除标记。
+
+## 首版范围
+
+- 列出旧版 `.pzfx` 文件中的数据表，逐表识别数值 X 的 XY 表。区分重复测量、均值与标准差、均值与标准误，以及附带样本量的两种汇总格式。
+- 保留源表顺序、原始数字文本、行名、列标题、重复序号、空位和排除状态。CSV 与 JSON 使用一致的表号和坐标。
+- 不支持的表格要列出名称、位置和原因。一个文件中其余可读表仍可导出，整次操作明确报告为部分成功。
+- 不读取新版 `.prism` 或旧二进制 `.pzf`，不重建图形、分析结果、版式或项目文件。不会利用汇总值推测原始测量。
+
+## 从样例了解预期
+
+打开 [viability.pzfx](fixtures/tables/viability.pzfx) 的文本，可以看到 8 张表。第 6、7 张是首版范围外的 OneWay 表。两张都应出现跳过原因，第 8 张仍应导出 45 个 Y 数据位置。
+
+| 资料 | 内容 |
+| --- | --- |
+| [输入、输出和错误处理](docs/format.md) | 表的识别、字段含义、CSV 和 JSON 的对应关系、退出状态 |
+| [逐表验收清单](fixtures/README.md) | 6 份公开来源的样例，逐一列出 17 张表的预期结果 |
+| [表级预期](fixtures/expected/tables.csv) · [逐格预期](fixtures/expected/cells.csv) | 17 条表记录和 717 条 Y 位置记录，用作以后独立比对的基准 |
+| [补充边界样例](fixtures/synthetic/README.md) | 公开材料未覆盖的标准误、划除值、尾部缺项、错误格式与引用顺序 |
+| [样例授权与来源](fixtures/NOTICE.md) · [原始文件清单](fixtures/sources.json) | 作者、许可、改动、下载地址和校验值 |
+
+样例仅供验证读取行为，切勿以 Prism 工程原件使用。公开样例及其衍生预期数据的许可见上述说明。正式发布前另行确定项目代码许可。
