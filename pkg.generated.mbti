@@ -1,0 +1,82 @@
+// Generated file, DON'T EDIT IT
+package "local/moon-pzfx"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn parse(String, file? : String) -> Result[Report, Diagnostic]
+
+// Errors
+
+// Types and methods
+#derive(@json.ToJson)
+pub struct Cell {
+  file : String
+  table_no : Int32
+  table_id : String
+  row : Int32
+  row_title : String
+  x_raw : String
+  x_state : String
+  x_excluded : Bool
+  series_no : Int32
+  series_title : String
+  sub_no : Int32
+  sub_title : String
+  role : String
+  raw : String
+  state : String
+  excluded : Bool
+}
+
+pub struct Diagnostic {
+  file : String
+  code : String
+  message : String
+  table_no : Int32?
+  table_id : String?
+  series_no : Int32?
+  sub_no : Int32?
+  row : Int32?
+}
+pub fn Diagnostic::describe(Self) -> String
+pub impl @json.ToJson for Diagnostic
+
+#derive(@json.ToJson)
+pub struct Report {
+  tables : Array[Table]
+  cells : Array[Cell]
+  diagnostics : Array[Diagnostic]
+}
+pub fn Report::cells_csv(Self) -> String
+pub fn Report::exit_code(Self) -> Int32
+pub fn Report::json_text(Self) -> String
+pub fn Report::tables_csv(Self) -> String
+
+pub struct Table {
+  file : String
+  table_no : Int32
+  table_id : String
+  sequence_no : Int32?
+  table_title : String
+  table_type : String
+  x_format : String
+  x_title : String
+  y_format : String
+  rows : Int32?
+  series : Int32?
+  width : Int32?
+  roles : String
+  status : String
+  code : String
+  output_rows : Int32
+  empty_y : Int32?
+  excluded_y : Int32?
+}
+pub impl @json.ToJson for Table
+
+// Type aliases
+
+// Traits
