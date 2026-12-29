@@ -1,5 +1,7 @@
 # moon-pzfx
 
+Export legacy GraphPad Prism .pzfx XY tables to CSV and JSON with MoonBit. Preserve raw values, exclusions and column roles, and report skipped tables.
+
 在本地读取旧版 GraphPad Prism 的 `.pzfx` 文件，将数值 XY 表导出为 CSV 和 JSON。无需安装 GraphPad Prism。每张表都会列出处理结果，包括无法导出的表。项目独立开发，未获 GraphPad 官方背书。
 
 ## 快速开始
@@ -91,4 +93,10 @@ JS 测试覆盖库、命令行参数和样例。Wasm-GC 测试仅覆盖与平台
 | [补充边界样例](fixtures/synthetic/README.md) | 公开材料未覆盖的标准误、划除值、尾部缺项、错误格式与引用顺序 |
 | [样例授权与来源](fixtures/NOTICE.md) · [原始文件清单](fixtures/sources.json) | 作者、许可、改动、下载地址和校验值 |
 
-样例仅供验证读取行为，切勿以 Prism 工程原件使用。公开样例及其衍生预期数据的许可见上述说明。正式发布前另行确定项目代码许可。
+样例仅供验证读取行为，切勿以 Prism 工程原件使用。
+
+## 许可与署名
+
+- 项目原创代码、文档和手工构造的边界用例采用 [MIT 许可](LICENSE)。
+- 公开样例及衍生预期数据按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供。再分发时请保留[样例作者、来源和改动说明](fixtures/NOTICE.md)。
+- XML 解析依赖 [Milky2018/xml](https://mooncakes.io/docs/Milky2018/xml)，采用 [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) 许可。分发包含该依赖的构建产物时请保留适用的许可与声明。
