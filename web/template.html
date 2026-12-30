@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>moon-pzfx · 数据表预览与导出</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#006555"/><g fill="#edffef"><rect x="7" y="7" width="8" height="8" rx="2"/><rect x="7" y="17" width="8" height="8" rx="2"/><rect x="17" y="17" width="8" height="8" rx="2"/></g><circle cx="21" cy="11" r="4" fill="#ffca69"/></svg>moon-pzfx</div>
+    <div class="gap"></div>
+    <span class="local"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3 8 8 10 5-2 8-5 8-10V6zM8.5 12l2.5 2.5 4.5-5"/></svg>本机处理</span>
+    <button class="text" id="info">使用说明</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>预览并导出数据表</h1><p>选择旧版 Prism 的 .pzfx 文件，或将它拖到此页。文件只在浏览器内读取。</p></div>
+    <button class="primary" id="choose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8z"/></svg>选择 .pzfx 文件</button>
+    <input type="file" id="file" accept=".pzfx" hidden>
+  </div>
+  <div class="tools">
+    <span>试用示例</span>
+    <button class="text" id="cooling">水温记录</button>
+    <button class="text" id="edge">异常表格</button>
+    <span class="gap"></span>
+    <button class="text" id="clear">清除文件</button>
+  </div>
+  <div id="status" role="status" aria-live="polite">正在准备离线示例…</div>
+  <div id="notice" role="alert" hidden></div>
+  <section id="workspace" hidden>
+    <div class="filebar">
+      <div class="file-id"><div><span id="badge">模拟数据</span><strong id="filename"></strong></div>
+        <p id="summary"></p></div>
+      <div class="downloads" aria-label="导出全部表的结果">
+        <button id="tables" title="所有表的清单和跳过原因">表清单 CSV</button>
+        <button id="json" title="包含清单、数据及诊断">完整 JSON</button>
+        <button id="cells" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>数据 CSV</button>
+      </div>
+    </div>
+    <div class="split">
+      <aside><h2>文件中的表 <span id="total"></span></h2><nav id="list" aria-label="选择预览表"></nav></aside>
+      <div class="detail">
+        <div class="heading"><div><h2 id="title"></h2><p id="shape"></p></div>
+          <label id="filter-wrap" hidden><input type="checkbox" id="filter">仅看空位或划除值所在行</label></div>
+        <div id="issues"></div>
+        <div class="scroll" id="scroller" tabindex="0" aria-label="可滚动的表格预览"><table id="matrix"></table></div>
+        <div class="foot">
+          <div class="legend"><span><i class="excluded">12</i> 已划除</span><span><i class="empty">—</i> 空值</span><span><i class="missing">···</i> 尾部缺项</span></div>
+          <div id="pager" hidden><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <p class="hint" id="hint" hidden>预览保留原表布局。数据 CSV 按位置逐行展开，包含全部可读表的原值、空位与划除标记。筛选仅影响预览。</p>
+  <noscript>请在浏览器中启用 JavaScript 后使用此文件。</noscript>
+</main>
+<div id="drop" hidden>松开以打开一个 .pzfx 文件</div>
+<dialog id="help" aria-labelledby="help-title">
+  <div class="dialog-head"><h2 id="help-title">使用说明</h2><button id="dismiss">关闭</button></div>
+  <p>支持数值 X 的 XY 表，以及重复测量、均值加 SD 或 SEM、附带样本量 N 的汇总列。仅支持旧版 .pzfx，无法还原图形或读取新版 .prism。</p>
+  <p>点击文件里的表名可切换预览。遇到不支持的表，可在表清单和完整 JSON 中查看原因。导出前请检查跳过的表和提示。</p>
+  <p>空位不会补零。导入电子表格时请把原始值和标签设为文本，尤其是小数逗号、长数字或以等号开头的内容。原始文件不会被修改。</p>
+  <p>两个示例均为模拟数据。页面不请求网络，刷新或点“清除文件”即可释放当前结果。独立项目，与 GraphPad 官方无关联。</p>
+  <details><summary>开源许可与第三方声明</summary><pre>@@LICENSES@@</pre></details>
+</dialog>
+<script id="demos" type="application/json">@@DEMOS@@</script>
+<script id="worker-source" type="application/octet-stream">@@ENGINE@@</script>
+<script>@@APP@@</script>
+</body>
+</html>

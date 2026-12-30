@@ -1,0 +1,11 @@
+import {
+  "local/moon-pzfx" @pzfx,
+}
+
+pkgtype(kind: "foreign_library")
+
+supported_targets = "js"
+
+options(
+  link: { "js": { "format": "cjs" } },
+)

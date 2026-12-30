@@ -4,7 +4,17 @@ Export legacy GraphPad Prism .pzfx XY tables to CSV and JSON with MoonBit. Prese
 
 在本地读取旧版 GraphPad Prism 的 `.pzfx` 文件，将数值 XY 表导出为 CSV 和 JSON。无需安装 GraphPad Prism。每张表都会列出处理结果，包括无法导出的表。项目独立开发，未获 GraphPad 官方背书。
 
-## 快速开始
+## 直接打开离线版
+
+登录 GitHub，在 [Actions](https://github.com/qqfortunate-collab/moon-pzfx/actions/workflows/ci.yml) 选择最近一次成功的构建，在页面底部的 Artifacts 下载 `moon-pzfx-offline`，解压后双击 `moon-pzfx.html`。使用成品无需安装 MoonBit、Node.js 或 GraphPad Prism。
+
+1. 打开后先看内置的模拟水温记录。第一张表保留每次测量，第二张表把均值、标准误和样本量分开显示。
+2. 勾选“仅看空位或划除值所在行”，检查两处特殊位置。切换到“异常表格”可查看不支持的表为什么会被跳过。
+3. 拖入自己的 `.pzfx` 文件，按表名预览，再选择“数据 CSV”“表清单 CSV”或“完整 JSON”。筛选只影响屏幕上的行，下载结果包括全部可读表。
+
+页面在浏览器本机运行，不向服务器传输文件。请使用支持 Web Worker 的现代浏览器。命令行和离线版共用同一个 MoonBit 库，离线版的原表布局仅用于阅读。
+
+## 命令行快速开始
 
 需要 [MoonBit 官方工具链](https://www.moonbitlang.com/download/) 和 [Node.js](https://nodejs.org/) 22.3 或更高版本，建议使用 Node.js 24。命令行使用 Node.js 内置文件接口，无需 npm 安装。首次构建会联网获取 [Milky2018/xml 0.6.1](https://mooncakes.io/docs/Milky2018/xml)（Apache-2.0）。数据解析和导出逻辑由 MoonBit 实现。
 
@@ -70,6 +80,18 @@ python tests/check_package.py
 JS 测试覆盖库、命令行参数和样例。Wasm-GC 测试仅覆盖与平台无关的库。验收脚本从含中文和空格的临时目录调用构建好的命令行，逐格核对 CSV 和 JSON，并验证格式选择、文件错误、拒绝覆盖和 7 个边界用例。仅检查测试资料可运行 `python tests/acceptance.py --fixtures-only`。
 
 本机验证环境为 Windows x64、moon 0.1.20261218、moonc v1.0.0-rc3+59b6157b9、Node.js 24.22.1、Python 3.12.13。持续集成配置见 [ci.yml](.github/workflows/ci.yml)。
+
+### 从源码生成离线页
+
+在项目根目录运行以下命令，得到可独立使用的 `out/moon-pzfx.html`。页面内置两个手工编写的示例，构建过程只嵌入指定文件和依赖的开源声明。
+
+```shell
+moon build web --target js --release --deny-warn
+node web/build.mjs
+node tests/check_offline.mjs
+```
+
+最后一条命令在 Node.js 内运行成品内嵌的解析代码，对照六份公开样例、边界数据和异常输入。它不检测实际浏览器的界面渲染。
 
 ### 检查本地发行包
 

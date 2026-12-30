@@ -16,6 +16,7 @@
 !/fixtures/tables/viability.pzfx
 !/fixtures/tables/viability-ic50.pzfx
 !/fixtures/synthetic/edge.pzfx
+!/web/cooling.pzfx
 
 # Local settings
 /.vscode/

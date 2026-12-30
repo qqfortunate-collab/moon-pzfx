@@ -43,3 +43,14 @@ jobs:
           python tests/acceptance.py
       - name: Check archive and import the packaged library from a new module
         run: python tests/check_package.py
+      - name: Build and verify the offline viewer
+        run: |
+          moon build web --target js --release --deny-warn
+          node web/build.mjs
+          node tests/check_offline.mjs
+      - name: Save the standalone viewer
+        uses: actions/upload-artifact@v4
+        with:
+          name: moon-pzfx-offline
+          path: out/moon-pzfx.html
+          if-no-files-found: error
