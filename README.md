@@ -64,11 +64,16 @@ moon fmt --check
 moon test --target js --deny-warn
 moon test . --target wasm-gc --deny-warn
 python tests/acceptance.py
+python tests/check_package.py
 ```
 
 JS 测试覆盖库、命令行参数和样例。Wasm-GC 测试仅覆盖与平台无关的库。验收脚本从含中文和空格的临时目录调用构建好的命令行，逐格核对 CSV 和 JSON，并验证格式选择、文件错误、拒绝覆盖和 7 个边界用例。仅检查测试资料可运行 `python tests/acceptance.py --fixtures-only`。
 
 本机验证环境为 Windows x64、moon 0.1.20261218、moonc v1.0.0-rc3+59b6157b9、Node.js 24.22.1、Python 3.12.13。持续集成配置见 [ci.yml](.github/workflows/ci.yml)。
+
+### 检查本地发行包
+
+`python tests/check_package.py` 会在依赖已经就绪的前提下运行 `moon package --frozen`，核对归档文件和 6 份样例的校验值，再在临时工作区解压。独立的 MoonBit 消费端会导入这个解压后的包，调用 `parse`、`tables_csv`、`cells_csv` 和 `json_text`，核对标准误、划除标记和小数逗号。整个过程不登录或发布到 Mooncakes。空包或缺少源码时检查会失败。
 
 ### 使用第三方文件独立复核
 

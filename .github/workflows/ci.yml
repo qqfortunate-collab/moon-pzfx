@@ -38,4 +38,8 @@ jobs:
         run: |
           moon test --target js --deny-warn
           moon test . --target wasm-gc --deny-warn
+          moon test --target js --release --deny-warn
+          moon test . --target wasm-gc --release --deny-warn
           python tests/acceptance.py
+      - name: Check archive and import the packaged library from a new module
+        run: python tests/check_package.py
