@@ -56,13 +56,16 @@ function convert(file, folder = 'tables') {
     const header = gold[key].split('\r\n', 1)[0];
     const fields = header.split(',');
     let body = '';
+    let xyRows = '';
     for (const row of report[key]) {
       assert.equal(row.file, file);
       assert.equal(Object.keys(row).length, fields.length);
-      body += fields.map(k => csvField(k, row[k])).join(',') + '\r\n';
+      const record = fields.map(k => csvField(k, row[k])).join(',') + '\r\n';
+      body += record;
+      if (report.tables[row.table_no - 1].table_type === 'XY') xyRows += record;
     }
     assert.ok(msg[key] === header + '\r\n' + body, file + ': JSON/CSV mismatch in ' + key);
-    if (folder === 'tables') combined[key] += body;
+    if (folder === 'tables') combined[key] += xyRows;
   }
   return report;
 }
@@ -74,11 +77,19 @@ for (const { file } of files) {
   const r = convert(file);
   tables += r.tables.length;
   cells += r.cells.length;
-  const skipped = file === 'viability.pzfx' ? ['Table53', 'Table54'] : [];
-  assert.deepEqual(r.diagnostics.map(d => [d.table_id, d.code]), skipped.map(id => [id, 'UNSUPPORTED_TABLE_TYPE']));
+  assert.deepEqual(r.diagnostics, []);
+  if (file === 'viability.pzfx') {
+    assert.deepEqual(r.tables.map(t => t.output_rows), [21,30,30,45,45,15,15,45]);
+    const group = r.cells.filter(c => ['Table53','Table54'].includes(c.table_id));
+    assert.equal(group.length, 30);
+    assert.ok(group.every(c => c.role === 'value' && c.x_state === 'missing' && c.x_raw === ''));
+    assert.equal(group[15].raw, '217,332735');
+  }
 }
-assert.deepEqual([tables, cells], [17, 717]);
-for (const key of ['tables', 'cells']) assert.ok(combined[key] === gold[key], key + ' differs from reference CSV');
+assert.deepEqual([tables, cells], [17, 747]);
+const xySummary = gold.tables.split('\r\n').filter(row => !row.includes(',OneWay,')).join('\r\n');
+assert.ok(combined.tables === xySummary, 'XY table inventory differs from reference');
+assert.ok(combined.cells === gold.cells, 'XY values differ from reference');
 
 const edge = convert('edge.pzfx', 'synthetic');
 assert.deepEqual(edge.tables.map(t => t.sequence_no), [2, 1, 3, 4, 5, 6, 7]);
@@ -117,4 +128,4 @@ assert.deepEqual(demo.tables.map(t => [t.rows, t.series, t.width, t.empty_y, t.e
 assert.equal(demo.tables[1].roles, 'mean|sem|n');
 assert.equal(demo.cells.length, 60);
 assert.equal(Buffer.compare(Buffer.from(demos.edge, 'base64'), read('fixtures/synthetic/edge.pzfx')), 0);
-console.log('Offline worker passed: 6 files, 17 tables, 717 Y positions, 7 edge cases, 3 input errors, 2 demos.');
+console.log('Offline worker passed: 6 files, 17 tables, 747 Y positions, 7 edge cases, 3 input errors, 2 demos.');

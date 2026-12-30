@@ -6,7 +6,7 @@ extern "js" fn fixture(path : String) -> String =
 
 ///|
 #cfg(target="js")
-test "six public files, 17 tables and 717 Y positions" {
+test "XY-only baseline: six public files, 17 tables and 717 Y positions" {
   let mut rows = 0
   let mut total = 0
   let mut skipped = 0
@@ -21,7 +21,9 @@ test "six public files, 17 tables and 717 Y positions" {
       ("viability.pzfx", 216),
       ("viability-ic50.pzfx", 105),
     ] {
-    guard parse(fixture("tables/" + file), file~) is Ok(r) else { fail(file) }
+    guard parse(fixture("tables/" + file), file~, xy_only=true) is Ok(r) else {
+      fail(file)
+    }
     assert_eq(r.cells.length(), count)
     for c in r.cells {
       if c.state == "empty" {

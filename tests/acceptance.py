@@ -76,8 +76,10 @@ def fixtures():
     return files, golden
 
 
-def invoke(cli, src, out, status, *codes, fmt=None):
+def invoke(cli, src, out, status, *codes, fmt=None, xy_only=False):
     cmd = ["node", cli, src, "--out", out]
+    if xy_only:
+        cmd.append("--xy-only")
     if fmt:
         cmd += ["--format", fmt]
     run = subprocess.run(cmd, capture_output=True, encoding="utf-8", timeout=30)
@@ -86,12 +88,12 @@ def invoke(cli, src, out, status, *codes, fmt=None):
         check(code in run.stderr, True, f"{src.name} expected {code} in {run.stderr!r}")
 
 
-def export(cli, src, out, golden, fmt=None, edge=False):
+def export(cli, src, out, golden, fmt=None, edge=False, xy_only=False):
     expected = {k: [r for r in rows if r["file"] == src.name]
                 for k, (_, rows) in golden.items()}
     errors = (list(enumerate(EDGE_CODES, 4)) if edge else
               [(int(t["table_no"]), t["code"]) for t in expected["tables"] if t["code"]])
-    invoke(cli, src, out, 2 if errors else 0, *(c for _, c in errors), fmt=fmt)
+    invoke(cli, src, out, 2 if errors else 0, *(c for _, c in errors), fmt=fmt, xy_only=xy_only)
     outputs = {"report.json"} if fmt != "csv" else set()
     if fmt != "json":
         outputs.update(["tables.csv", "cells.csv"])
@@ -141,11 +143,51 @@ def check_edge(report):
     check([i for i, c in enumerate(cells) if c["x_excluded"]], [4, 5], "excluded X")
 
 
+def with_one_way(src, golden):
+    """Add the raw columns from the XML to a copy of the original XY-only baseline."""
+    expected = {k: (fields, [dict(r) for r in rows if r["file"] == src.name])
+                for k, (fields, rows) in golden.items()}
+    tables, cells = expected["tables"][1], expected["cells"][1]
+    original = ET.parse(src).findall(".//{*}Table")
+    extra = []
+    for number, tid in [(6, "Table53"), (7, "Table54")]:
+        table = original[number - 1]
+        check(table.get("ID"), tid, "OneWay ID")
+        check(table.get("TableType"), "OneWay", "OneWay table")
+        check(table.get("XFormat"), "none", "OneWay X")
+        check(table.get("YFormat"), None, "OneWay raw Y")
+        tables[number - 1].update(roles="value", status="ok", code="", output_rows="15",
+                                  empty_y="0", excluded_y="0")
+        cols = table.findall("{*}YColumn")
+        check(len(cols), 5, "OneWay series")
+        for j, col in enumerate(cols, 1):
+            series = "".join(col.find("{*}Title").itertext())
+            sub, = col.findall("{*}Subcolumn")
+            values = sub.findall("{*}d")
+            check(len(values), 3, "OneWay observations")
+            for i, item in enumerate(values, 1):
+                extra.append(dict(
+                    file=src.name, table_no=str(number), table_id=tid, row=str(i), row_title="",
+                    x_raw="", x_state="missing", x_excluded="false", series_no=str(j),
+                    series_title=series, sub_no="1", sub_title="", role="value",
+                    raw=item.text, state="value", excluded="false",
+                ))
+    check(len(extra), 30, "independently read OneWay positions")
+    cells.extend(extra)
+    cells.sort(key=lambda c: tuple(int(c[k]) for k in ("table_no", "row", "series_no", "sub_no")))
+    return expected
+
+
 def run_cli(cli, work, files, golden):
     for name in files:
         src = work / name
         shutil.copyfile(FIX / "tables" / name, src)
-        export(cli, src, work / src.stem, golden)
+        if name == "viability.pzfx":
+            export(cli, src, work / "xy-baseline", golden, xy_only=True)
+            report = export(cli, src, work / src.stem, with_one_way(src, golden))
+            check(len(report["cells"]), 246, "XY and OneWay in one document")
+        else:
+            export(cli, src, work / src.stem, golden)
         check(hashlib.sha256(src.read_bytes()).hexdigest(), files[name], f"{name} unchanged")
     src = work / "edge.pzfx"
     shutil.copyfile(FIX / "synthetic" / src.name, src)
@@ -165,7 +207,7 @@ def run_cli(cli, work, files, golden):
                                 ("new.prism", "PK", "UNSUPPORTED_FILE")]:
         (work / name).write_text(content, encoding="utf-8")
         invoke(cli, work / name, work / code, 1, code)
-    print("CLI checks passed: CSV, JSON, edge cases, format selection and file errors.")
+    print("CLI checks passed: 717 XY + 30 OneWay positions, CSV, JSON, edge cases, format selection and file errors.")
 
 
 if __name__ == "__main__":

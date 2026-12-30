@@ -5,13 +5,13 @@ const demos = JSON.parse($('demos').textContent);
 const bytes = base64 => Uint8Array.from(atob(base64), char => char.charCodeAt(0));
 const engine = bytes($('worker-source').textContent.trim());
 const perPage = 12;
-const roleNames = { mean: '均值', sd: 'SD', sem: 'SEM', n: 'N' };
+const roleNames = { mean: '均值', sd: 'SD', sem: 'SEM', n: 'N', value: '原始值' };
 const reasons = {
   UNSUPPORTED_FILE: '请选择旧版 .pzfx 文件，并确认格式及版本标记正确。',
   INVALID_XML: 'XML 不完整或编码错误，请检查原文件。',
   NO_TABLES: '没有找到数据表。',
-  UNSUPPORTED_TABLE_TYPE: '目前支持 XY 表，已跳过此表。',
-  UNSUPPORTED_X_FORMAT: 'X 列需要是单列数值。',
+  UNSUPPORTED_TABLE_TYPE: '暂不支持此表型，已跳过此表。',
+  UNSUPPORTED_X_FORMAT: '请核对源表的 X 列是否符合该表型。',
   UNSUPPORTED_Y_FORMAT: '无法识别 Y 列的统计类型。',
   COLUMN_MISMATCH: '子列数量与表格声明不一致。',
   X_CONFLICT: '普通 X 列和高级 X 列的内容不同。',
@@ -129,7 +129,8 @@ function selectTable(index) {
   $('list').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
   $('title').textContent = table.table_title || table.table_id || '无标题表';
   $('shape').textContent = table.status === 'ok' ?
-    [table.y_format === 'replicates' ? '重复测量' : '汇总数据', table.output_rows + ' 个 Y 位置',
+    [table.table_type, table.table_type === 'OneWay' ? '纵向观测' :
+      table.y_format === 'replicates' ? '重复测量' : '汇总数据', table.output_rows + ' 个 Y 位置',
      table.empty_y + ' 个 Y 空位', table.excluded_y + ' 个 Y 划除值'].join('　·　') :
     '本表的处理结果已写入表清单。';
   $('issues').replaceChildren();
@@ -150,7 +151,7 @@ function selectTable(index) {
     const base = start + row * width;
     const first = report.cells[base];
     if (first.row_title) current.hasLabel = true;
-    let marked = first.x_excluded || first.x_state !== 'value';
+    let marked = table.table_type === 'XY' && (first.x_excluded || first.x_state !== 'value');
     for (let k = 0; !marked && k < width; k++) {
       const c = report.cells[base + k];
       marked = c.excluded || c.state !== 'value';
@@ -179,7 +180,8 @@ function showRows() {
   const header = add(matrix, 'thead');
   const groups = add(header, 'tr');
   const subs = add(header, 'tr');
-  for (const caption of ['#', ...(hasLabel ? ['行标题'] : []), table.x_title || 'X']) {
+  const xHeaders = table.table_type === 'XY' ? [table.x_title || 'X'] : [];
+  for (const caption of ['#', ...(hasLabel ? ['行标题'] : []), ...xHeaders]) {
     add(groups, 'th', caption).rowSpan = 2;
   }
   for (let k = 0; k < width; k++) {
@@ -200,7 +202,7 @@ function showRows() {
     const tr = add(body, 'tr');
     add(tr, 'th', first.row);
     if (hasLabel) add(tr, 'td', first.row_title).title = first.row_title;
-    valueCell(tr, first.x_raw, first.x_state, first.x_excluded, false);
+    if (table.table_type === 'XY') valueCell(tr, first.x_raw, first.x_state, first.x_excluded, false);
     for (let k = 0; k < width; k++) {
       const c = report.cells[base + k];
       valueCell(tr, c.raw, c.state, c.excluded, c.sub_no === 1);

@@ -6,7 +6,7 @@ import {
 }
 
 // Values
-pub fn parse(String, file? : String) -> Result[Report, Diagnostic]
+pub fn parse(String, file? : String, xy_only? : Bool) -> Result[Report, Diagnostic]
 
 // Errors
 

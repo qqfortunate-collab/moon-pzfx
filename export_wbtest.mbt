@@ -21,7 +21,7 @@ test "JSON preserves types and emits missing sequence numbers as null" {
 
 ///|
 test "an unsupported table is inventoried without fabricated Y data" {
-  let r = report_for("<Table ID=\"T\" TableType=\"OneWay\"/>")
+  let r = report_for("<Table ID=\"T\" TableType=\"Contingency\"/>")
   assert_true(
     r.tables_csv().contains("unsupported,UNSUPPORTED_TABLE_TYPE,0,,\r\n"),
   )
@@ -31,13 +31,15 @@ test "an unsupported table is inventoried without fabricated Y data" {
 
 ///|
 #cfg(target="js")
-test "export matches both frozen CSV fixtures byte for byte" {
+test "XY-only export matches both frozen CSV fixtures byte for byte" {
   let combined : Report = { tables: [], cells: [], diagnostics: [], }
   for
     file in [
       "c1.pzfx", "c3.pzfx", "c6.pzfx", "c7.pzfx", "viability.pzfx", "viability-ic50.pzfx",
     ] {
-    guard parse(fixture("tables/" + file), file~) is Ok(r) else { fail(file) }
+    guard parse(fixture("tables/" + file), file~, xy_only=true) is Ok(r) else {
+      fail(file)
+    }
     combined.tables.append(r.tables[:])
     combined.cells.append(r.cells[:])
   }

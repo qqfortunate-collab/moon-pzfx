@@ -1,7 +1,12 @@
 ///|
 /// Read the text of a .pzfx file. A file error returns Err. A rejected
 /// table is reported in the result without losing the other tables.
-pub fn parse(input : String, file~ : String = "") -> Result[Report, Diagnostic] {
+/// Pass xy_only=true to retain the original numeric-XY-only scope.
+pub fn parse(
+  input : String,
+  file~ : String = "",
+  xy_only~ : Bool = false,
+) -> Result[Report, Diagnostic] {
   let doc = match read_xml(input, file) {
     Err(d) => return Err(d)
     Ok(doc) => doc
@@ -36,7 +41,7 @@ pub fn parse(input : String, file~ : String = "") -> Result[Report, Diagnostic] 
       empty_y: None,
       excluded_y: None,
     }
-    match validate(node, data, info) {
+    match validate(node, data, info, xy_only) {
       Ok(roles) => {
         apply_labels(node, data.ys, info, report.diagnostics)
         report.tables.push(emit_table(info, data, roles, report.cells))
@@ -183,7 +188,12 @@ fn emit_table(
   roles : Array[String],
   out : Array[Cell],
 ) -> Table {
-  let xs = data.x().unwrap().first()
+  // A group has no numeric X. Keep the original row number and label
+  // separate instead of fabricating X coordinates from either of them.
+  let xs = match data.x() {
+    Some(x) => x.first()
+    None => []
+  }
   let names = match data.row_names.get(0) {
     Some(col) => col.first()
     None => []

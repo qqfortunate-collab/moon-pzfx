@@ -1,6 +1,6 @@
 # 首版数据结构和错误处理
 
-适用对象为旧版 PZFX 中的数值 XY 表。本文约定预期行为，方便不同实现用相同输入独立核对。
+适用对象为旧版 PZFX 中的数值 XY 表和单列观测型 OneWay 表。命令行 `--xy-only` 与库参数 `xy_only=true` 均可保留原有的 XY 范围。本文约定预期行为，方便不同实现用相同输入独立核对。
 
 ## 1. 定位文件与数据表
 
@@ -13,7 +13,13 @@
 
 旧文件有时只写出行名栏的显示宽度，或保留一个没有内容的 X 栏。单独存在的空占位栏（无标题、无子列、未声明非零子列数）视为缺省。若另一种 X 栏有数据，保留其标题和数值。缺少两种 X 栏、重复声明同一种 X 栏或两列存在冲突时仍报告问题。
 
-## 2. 识别数据含义
+### 没有数值 X 的表
+
+OneWay 原始值沿行排列，每个系列只有 1 个子列。仅接受 `XFormat="none"`、无有效 X 列且未声明 `YFormat` 和 `Replicates` 的单子列结构，参考 [GraphPad 数据布局说明](https://www.graphpad.com/guides/prism/latest/user-guide/stacked_vs__side-by-side_repli.htm) 和 [R pzfx 的写入器](https://rdrr.io/cran/pzfx/src/R/write_pzfx.R)。每条观测保留原 `row`、`row_title` 和 `series_no`，`sub_no` 为 1，`role` 为 `value`。不推断不同列同行之间一定配对。
+
+无 X 的表使用 `x_raw=""`、`x_state="missing"`、`x_excluded=false`，不把行号或行名当成 X。离线预览省略 X 栏，筛选异常时不计本来就没有的 X。带有非空 `ExtTableType` 的扩展表单独报告不支持，避免把 Nested 等表型混为常规数据。
+
+## 2. 识别 XY 的数据含义
 
 直接读取表的 `YFormat`。文件中标记为 `SE` 或 `SEN` 的误差列，导出角色为 `sem`，即均值标准误。不得从列数或者标题猜测角色。
 

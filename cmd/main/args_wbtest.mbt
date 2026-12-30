@@ -19,4 +19,12 @@ test "allow output formats with spaces in paths" {
     fail("invalid arguments")
   }
   assert_eq(defaults.format, "both")
+  assert_false(defaults.xy_only)
+  guard arguments(["x.pzfx", "--xy-only", "--out", "d"]) is Some(xy) else {
+    fail("XY flag")
+  }
+  assert_true(xy.xy_only)
+  assert_true(
+    arguments(["x.pzfx", "--out", "d", "--xy-only", "--xy-only"]) is None,
+  )
 }

@@ -14,16 +14,35 @@ fn validate(
   node : Node,
   data : Data,
   t : Table,
+  xy_only : Bool,
 ) -> Result[Array[String], Diagnostic] {
-  if node.tag != "Table" || t.table_type != "XY" {
+  let grouped = !xy_only && t.table_type == "OneWay"
+  if !node.attr("ExtTableType").is_empty() {
     return Err(
       t.problem(
         "UNSUPPORTED_TABLE_TYPE",
-        "Expected an XY Table, found \{node.tag} '\{t.table_type}'",
+        "Unsupported ExtTableType '\{node.attr("ExtTableType")}'",
       ),
     )
   }
-  if t.x_format != "numbers" ||
+  if node.tag != "Table" || (t.table_type != "XY" && !grouped) {
+    return Err(
+      t.problem(
+        "UNSUPPORTED_TABLE_TYPE",
+        "Table outside selected scope: \{node.tag} '\{t.table_type}'",
+      ),
+    )
+  }
+  if grouped {
+    if t.x_format != "none" || data.x() is Some(_) {
+      return Err(
+        t.problem(
+          "UNSUPPORTED_X_FORMAT",
+          "Expected XFormat=none and no X data for \{t.table_type}",
+        ),
+      )
+    }
+  } else if t.x_format != "numbers" ||
     data.x() is None ||
     data.xs.length() > 1 ||
     data.advanced.length() > 1 ||
@@ -36,11 +55,22 @@ fn validate(
     )
   }
   let width = data.width.unwrap_or(0)
-  guard roles_for(t.y_format, width) is Some(roles) else {
+  // OneWay: values run down the rows, one subcolumn per Y series.
+  // Do not infer a mean or replicate index from the number of columns.
+  let mapping = if t.table_type == "OneWay" {
+    if t.y_format.is_empty() && node.attrs.get("Replicates") is None {
+      Some(["value"])
+    } else {
+      None
+    }
+  } else {
+    roles_for(t.y_format, width)
+  }
+  guard mapping is Some(roles) else {
     return Err(
       t.problem(
         "UNSUPPORTED_Y_FORMAT",
-        "Unknown YFormat '\{t.y_format}'. Expected replicates, SD, SE, SDN or SEN",
+        "Unverified YFormat '\{t.y_format}' for \{t.table_type}",
       ),
     )
   }

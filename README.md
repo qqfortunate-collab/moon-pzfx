@@ -1,8 +1,14 @@
 # moon-pzfx
 
-Export legacy GraphPad Prism .pzfx XY tables to CSV and JSON with MoonBit. Preserve raw values, exclusions and column roles, and report skipped tables.
+Export legacy GraphPad Prism XY and OneWay tables to CSV and JSON with MoonBit. Preserve raw values, exclusions and column roles, and report skipped tables.
 
-在本地读取旧版 GraphPad Prism 的 `.pzfx` 文件，将数值 XY 表导出为 CSV 和 JSON。无需安装 GraphPad Prism。每张表都会列出处理结果，包括无法导出的表。项目独立开发，未获 GraphPad 官方背书。
+在项目根目录用 MoonBit 和 Node.js 24 运行一个完整示例，无需安装 GraphPad Prism。
+
+```shell
+moon run cmd/main --target js -- fixtures/tables/viability.pzfx --out out/first
+```
+
+预期读取 8 张表、246 个 Y 位置，退出码 0。打开 `out/first/tables.csv` 查看表清单，`cells.csv` 查看原值，`report.json` 查看完整结果。再次运行请换一个输出目录。首次使用 MoonBit 时先运行 `moon update`。项目独立开发，未获 GraphPad 官方背书。
 
 ## 直接打开离线版
 
@@ -40,10 +46,10 @@ node _build/js/release/build/cmd/main/main.js fixtures/tables/c1.pzfx --out out/
 命令行只接收一个输入文件。路径含空格时用引号。输出目录可以新建，也可以已有，但不会覆盖同名文件。重复尝试请换一个输出目录。`--format` 支持 `csv`、`json` 或默认值 `both`。
 
 ```shell
-node _build/js/release/build/cmd/main/main.js fixtures/tables/viability.pzfx --out out/partial --format json
+node _build/js/release/build/cmd/main/main.js fixtures/tables/viability.pzfx --out out/partial --format json --xy-only
 ```
 
-这个示例的**预期退出码是 2**。输入含 8 张表，Table53 和 Table54 将在标准错误流中报告 `UNSUPPORTED_TABLE_TYPE`。其余 6 张表仍导出，共 216 个 Y 位置。退出码 0 表示全部表已导出，1 表示用法、输入或写入失败，2 表示存在跳过或无效的表。请根据诊断核实跳过的内容。
+这个示例使用 `--xy-only` 重现仅导出 XY 的行为，**预期退出码是 2**。两张 OneWay 表会报告 `UNSUPPORTED_TABLE_TYPE`，其余 6 张表导出 216 个 Y 位置。默认模式也导出这两张表的 30 个位置。退出码 0 表示全部表已导出，1 表示用法、输入或写入失败，2 表示存在跳过或无效的表。请根据诊断核实跳过的内容。
 
 如需用电子表格软件查看，建议按 UTF-8 导入 CSV，将 `x_raw` 与 `raw` 列指定为文本，避免程序自动改写精度或小数逗号。输出保留原始文本，请谨慎处理不可信文件中的公式式文本。
 
@@ -113,20 +119,21 @@ python tests/check_external.py exponential_decay.pzfx
 
 ## 首版范围
 
-- 列出旧版 `.pzfx` 文件中的数据表，逐表识别数值 X 的 XY 表。区分重复测量、均值与标准差、均值与标准误，以及附带样本量的两种汇总格式。
+- XY 表要求数值 X。区分重复测量、均值与标准差、均值与标准误，以及附带样本量的两种汇总格式。
+- OneWay 表支持无 X、每个系列一列原始观测值的格式。各组可有不同长度，较短组尾部补上 `missing` 标记，不补零。
 - 保留源表顺序、原始数字文本、行名、列标题、重复序号、空位和排除状态。CSV 与 JSON 使用一致的表号和坐标。
 - 不支持的表格要列出名称、位置和原因。一个文件中其余可读表仍可导出，整次操作明确报告为部分成功。
 - 不读取新版 `.prism` 或旧二进制 `.pzf`，不重建图形、分析结果、版式或项目文件。不会利用汇总值推测原始测量。
 
 ## 从样例了解预期
 
-打开 [viability.pzfx](fixtures/tables/viability.pzfx) 的文本，可以看到 8 张表。第 6、7 张是首版范围外的 OneWay 表。两张都应出现跳过原因，第 8 张仍应导出 45 个 Y 数据位置。
+六份公开样例的默认导出共 17 张表、747 个 Y 位置。原有 717 个 XY 位置保持不变，[viability.pzfx](fixtures/tables/viability.pzfx) 的第 6、7 张 OneWay 表各增加 15 个位置。验收脚本另从原 XML 独立重建这 30 个位置并核对所有导出字段。
 
 | 资料 | 内容 |
 | --- | --- |
 | [输入、输出和错误处理](docs/format.md) | 表的识别、字段含义、CSV 和 JSON 的对应关系、退出状态 |
-| [逐表验收清单](fixtures/README.md) | 6 份公开来源的样例，逐一列出 17 张表的预期结果 |
-| [表级预期](fixtures/expected/tables.csv) · [逐格预期](fixtures/expected/cells.csv) | 17 条表记录和 717 条 Y 位置记录，用作以后独立比对的基准 |
+| [仅 XY 模式的原始清单](fixtures/README.md) | 使用 `--xy-only` 或库参数 `xy_only=true` 时逐一重现 17 张表的旧版结果 |
+| [表级预期](fixtures/expected/tables.csv) · [逐格预期](fixtures/expected/cells.csv) | 原有的 17 条表记录和 717 条 XY 位置记录，作为仅 XY 模式的固定对照 |
 | [补充边界样例](fixtures/synthetic/README.md) | 公开材料未覆盖的标准误、划除值、尾部缺项、错误格式与引用顺序 |
 | [样例授权与来源](fixtures/NOTICE.md) · [原始文件清单](fixtures/sources.json) | 作者、许可、改动、下载地址和校验值 |
 

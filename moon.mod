@@ -8,7 +8,7 @@ repository = "https://github.com/qqfortunate-collab/moon-pzfx"
 
 license = "MIT"
 
-description = "Export legacy GraphPad Prism .pzfx XY tables to CSV and JSON with MoonBit. Preserve raw values, exclusions and column roles, and report skipped tables."
+description = "Export legacy GraphPad Prism XY and OneWay tables to CSV and JSON with MoonBit. Preserve raw values, exclusions and column roles, and report skipped tables."
 
 keywords = [
   "moonbit",

@@ -1,9 +1,9 @@
 ///|
 let usage : String =
-  #|moon-pzfx <input.pzfx> --out <directory> [--format both|csv|json]
+  #|moon-pzfx <input.pzfx> --out <directory> [--format both|csv|json] [--xy-only]
   #|
-  #|Read legacy numeric XY tables. The default writes tables.csv, cells.csv
-  #|and report.json. Existing output files are never overwritten.
+  #|Read numeric XY and supported OneWay tables. Use --xy-only to skip other types.
+  #|Write tables.csv, cells.csv and report.json without overwriting existing files.
   #|Exit 0: complete. Exit 1: input, usage or output error. Exit 2: tables skipped.
 
 ///|
@@ -11,6 +11,7 @@ priv struct Args {
   input : String
   out : String
   format : String
+  xy_only : Bool
 }
 
 ///|
@@ -20,8 +21,17 @@ fn arguments(args : Array[String]) -> Args? {
   }
   let mut out = ""
   let mut format = ""
+  let mut xy_only = false
   let mut i = 1
   while i < args.length() {
+    if args[i] == "--xy-only" {
+      if xy_only {
+        return None
+      }
+      xy_only = true
+      i += 1
+      continue
+    }
     guard args.get(i + 1) is Some(value) else { return None }
     if value.is_empty() || value.has_prefix("--") {
       return None
@@ -44,6 +54,7 @@ fn arguments(args : Array[String]) -> Args? {
   Some({
     input: args[0],
     out,
+    xy_only,
     format: if format.is_empty() {
       "both"
     } else {
@@ -75,7 +86,7 @@ fn run(args : Array[String]) -> Int32 {
   if failed {
     return 1
   }
-  let report = match @pzfx.parse(input, file~) {
+  let report = match @pzfx.parse(input, file~, xy_only=opts.xy_only) {
     Err(d) => {
       stderr(d.describe())
       return 1
