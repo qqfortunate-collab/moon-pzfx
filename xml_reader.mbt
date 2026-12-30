@@ -121,7 +121,12 @@ fn read_xml(input : String, file : String) -> Result[Node, Diagnostic] {
       Text(s) | CData(s) => if capture is Some(buf) { buf.write_string(s) }
       Start(e) | Empty(e) => {
         let open = ev.kind is Start(_)
-        if capture is Some(_) {
+        if capture is Some(buf) {
+          // Prism also encodes a visible line break as a child of Font.
+          // Count its opening event once, including the empty-element form.
+          if xml_tag(e) is ("BR" | "br") {
+            buf.write_char('\n')
+          }
           if open {
             rich_depth += 1
           }
