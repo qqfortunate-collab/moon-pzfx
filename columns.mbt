@@ -21,6 +21,18 @@ priv struct Reading {
 }
 
 ///|
+/// Apply XML Schema whitespace rules to typed attributes only. A boolean
+/// with any other spelling is invalid, even on an otherwise empty cell.
+fn Node::excluded(self : Node) -> Bool? {
+  guard self.attrs.get("Excluded") is Some(raw) else { return Some(false) }
+  match raw.trim(chars=" \t\r\n").to_owned() {
+    "1" | "true" => Some(true)
+    "0" | "false" => Some(false)
+    _ => None
+  }
+}
+
+///|
 fn value_at(data : Array[Node], i : Int32) -> Reading {
   match data.get(i) {
     None => { raw: "", state: "missing", excluded: false, }
@@ -32,7 +44,7 @@ fn value_at(data : Array[Node], i : Int32) -> Reading {
         } else {
           "value"
         },
-        excluded: d.attr("Excluded") is ("1" | "true"),
+        excluded: d.excluded().unwrap_or(false),
       }
   }
 }
@@ -62,9 +74,30 @@ fn columns(node : Node, tag : String) -> Array[Column] {
 }
 
 ///|
+/// Compare a nonnegative count without narrowing a source integer to Int32.
+fn count_matches(raw : String, count : Int32) -> Bool {
+  let text = raw.trim(chars=" \t\r\n")
+  let digits = text.strip_prefix("+").unwrap_or(text)
+  if digits.is_empty() {
+    return false
+  }
+  let significant = digits.trim_start(chars="0")
+  if significant.is_empty() {
+    count == 0
+  } else {
+    significant.to_owned() == count.to_string()
+  }
+}
+
+///|
 fn Column::width_ok(self : Column, width : Int32) -> Bool {
-  self.subs.length() == width &&
-  self.declared.unwrap_or(width.to_string()) == width.to_string()
+  if self.subs.length() != width {
+    return false
+  }
+  match self.declared {
+    None => true
+    Some(text) => count_matches(text, width)
+  }
 }
 
 ///|

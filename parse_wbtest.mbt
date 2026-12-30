@@ -91,3 +91,38 @@ test "the metadata order is distinct from document order" {
   assert_eq(r.tables[0].table_no, 1)
   assert_eq(r.exit_code(), 2)
 }
+
+///|
+test "typed XML attributes accept padded integers and boolean whitespace" {
+  let input =
+    #|<Table ID="X" TableType="XY" XFormat="numbers" YFormat="replicates" Replicates=" +02 ">
+    #|<XColumn Subcolumns="01"><Subcolumn><d Excluded=" 1 "> 1.0 </d></Subcolumn></XColumn>
+    #|<YColumn Subcolumns="002">
+    #|<Subcolumn><d Excluded="&#x9;true&#xA;"> 0,10 </d><d Excluded=" 0 ">3</d></Subcolumn>
+    #|<Subcolumn><d Excluded=" false ">7</d></Subcolumn>
+    #|</YColumn></Table>
+  let r = report_for(input)
+  assert_eq(r.exit_code(), 0)
+  assert_eq(r.cells.length(), 4)
+  assert_true(r.cells[0].excluded)
+  assert_true(r.cells[0].x_excluded)
+  assert_eq(r.cells[0].x_raw, " 1.0 ")
+  assert_eq(r.cells[0].raw, " 0,10 ")
+  assert_eq(r.tables[0].excluded_y, Some(1))
+}
+
+///|
+test "invalid typed attribute values cannot become valid by removing internal whitespace" {
+  let data = "<Subcolumn><d Excluded=\"tr ue\">8</d></Subcolumn>"
+  let malformed = report_for(sample_table("replicates", data))
+  assert_eq(malformed.tables[0].code, "INVALID_EXCLUDED")
+  for value in ["+ 1", "0 1", "-1", "0", "1.0", "+", "1e0", "4294967297"] {
+    let decl = "<YColumn Subcolumns=\"" + value + "\">"
+    let wrong = sample_table("replicates", data).replace(
+      old="<YColumn>",
+      new=decl,
+    )
+    let r = report_for(wrong)
+    assert_eq(r.tables[0].code, "COLUMN_MISMATCH")
+  }
+}

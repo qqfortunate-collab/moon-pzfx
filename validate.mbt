@@ -62,7 +62,7 @@ fn validate(
   }
   if t.y_format == "replicates" &&
     node.attrs.get("Replicates") is Some(n) &&
-    n != width.to_string() {
+    !count_matches(n, width) {
     return Err(
       t.problem("COLUMN_MISMATCH", "Replicates=\{n}, found \{width} subcolumns"),
     )
@@ -110,17 +110,16 @@ fn validate(
 fn invalid_flag(col : Column, t : Table) -> Diagnostic? {
   for k, sub in col.subs {
     for i, d in sub {
-      match d.attrs.get("Excluded") {
-        None | Some("0" | "false" | "1" | "true") => ()
-        Some(flag) =>
-          return Some({
-            ..t.problem(
-              "INVALID_EXCLUDED",
-              "Expected boolean Excluded, found '\{flag}'",
-            ),
-            sub_no: Some(k + 1),
-            row: Some(i + 1),
-          })
+      if d.excluded() is None {
+        let flag = d.attr("Excluded")
+        return Some({
+          ..t.problem(
+            "INVALID_EXCLUDED",
+            "Expected boolean Excluded, found '\{flag}'",
+          ),
+          sub_no: Some(k + 1),
+          row: Some(i + 1),
+        })
       }
     }
   }
