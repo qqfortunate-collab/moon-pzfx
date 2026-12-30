@@ -70,6 +70,16 @@ JS 测试覆盖库、命令行参数和样例。Wasm-GC 测试仅覆盖与平台
 
 本机验证环境为 Windows x64、moon 0.1.20261218、moonc v1.0.0-rc3+59b6157b9、Node.js 24.22.1、Python 3.12.13。持续集成配置见 [ci.yml](.github/workflows/ci.yml)。
 
+### 使用第三方文件独立复核
+
+另有一类旧版文件没有声明 XML 命名空间，根元素带有 `PrismXMLVersion="5.00"`。可以下载 [CRAN pzfx 0.3.1 原始样例](https://raw.githubusercontent.com/cran/pzfx/0.3.1/inst/extdata/exponential_decay.pzfx)，以原文件名保存在项目根目录，再运行以下命令。样例无需上传，Git 已忽略这类本地输入。
+
+```shell
+python tests/check_external.py exponential_decay.pzfx
+```
+
+脚本先检查原件的 SHA-256，再用 Python 标准库独立读取 XML，不依赖仓库内的预期 CSV。应核对出 13 行、2 个系列、每组 3 次重复，共 78 个位置，其中 4 个为空。所有位置都会逐项比对 CSV 和 JSON 的 16 个字段。
+
 ## 为什么要区分三列数
 
 同一行里的三个数字可能是三次测量，也可能依次代表均值、标准差和样本量。仅按列数拆表会让导出的数据看起来正常，却改变了含义。读取器先检查文件中记录的列类型，再保留每个值的位置、标签和排除标记。

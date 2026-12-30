@@ -4,7 +4,9 @@
 
 ## 1. 定位文件与数据表
 
-1. 读取 UTF-8 XML，允许文件头 BOM。识别 `http://graphpad.com/prism/Prism.htm` 命名空间中的 `GraphPadPrismFile` 根节点，或 XSLT 1.0 `xsl:stylesheet` 直接包裹的唯一同名节点。按命名空间 URI 匹配，不依赖前缀。不执行样式表，不加载外部资源。拒绝 DTD。
+1. 读取 UTF-8 XML，允许文件头 BOM。不执行样式表，不加载外部资源，拒绝 DTD。文件识别分两种情况。
+   - 有命名空间时，识别 `http://graphpad.com/prism/Prism.htm` 中的 `GraphPadPrismFile` 根节点或 XSLT 1.0 `xsl:stylesheet` 直接包裹的唯一同名节点。按 URI 匹配，不依赖前缀。
+   - 对于 [R pzfx 0.3.1 样例](https://github.com/cran/pzfx/blob/0.3.1/inst/extdata/exponential_decay.pzfx) 这样的无命名空间文件，文档根必须直接是 `GraphPadPrismFile`，且带有 `PrismXMLVersion="5.00"`。只匹配无命名空间的数据节点。拒绝未知命名空间、没有版本标记或被其他元素包裹的无命名空间文档。
 2. 只枚举该节点的直接子元素 `Table` 和 `HugeTable`。后者也必须出现在结果中，但首版不提取。忽略信息页、样式模板和图形数据中的同名标签。
 3. 以文件名与从 1 开始的文档序号 `table_no` 定位一张表。保留原始 `ID` 和 `TableSequence/Ref` 中的位置 `sequence_no`。不可按标题合并表，也不可按 ID 排序。缺少引用顺序时记录空值。遇到重复 ID、重复引用或悬空引用，提示引用不可靠，受影响的引用序号置空，仍可根据文档顺序逐张定位。
 4. 支持 `TableType=XY`、`XFormat=numbers`、单列 X。先看 `XColumn`。若同时存在 `XAdvancedColumn`，比较两列的值、空位和排除状态。数据等同则仅输出一个 X，冲突需报错。没有普通 X 时只接受结构相同的单数值子列。没有 X、复合 X 和日期 X 不纳入首版。

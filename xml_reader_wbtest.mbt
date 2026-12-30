@@ -60,3 +60,38 @@ test "a foreign br tag is not a Prism line break" {
   guard read_xml(doc, "ns") is Ok(root) else { fail("namespace") }
   assert_eq(root.children[0].title(), "AB<BR/>")
 }
+
+///|
+test "standalone Prism XML 5 without xmlns preserves positions and ignores foreign tables" {
+  let xml =
+    #|<GraphPadPrismFile PrismXMLVersion="5.00">
+    #|  <Table xmlns="urn:foreign" ID="other" />
+    #|  <Table ID="T" TableType="XY" XFormat="numbers" YFormat="replicates" Replicates="2">
+    #|    <Title>Trial<BR/>1</Title>
+    #|    <XColumn><Subcolumn><d>2</d><d>8</d></Subcolumn></XColumn>
+    #|    <YColumn><Subcolumn><d>4.00</d><d/></Subcolumn>
+    #|      <Subcolumn><d Excluded="1">5</d><d>9</d></Subcolumn></YColumn>
+    #|  </Table>
+    #|</GraphPadPrismFile>
+  guard parse(xml) is Ok(r) else { fail("expected a readable legacy table") }
+  assert_eq(r.tables.length(), 1)
+  assert_eq(r.tables[0].table_title, "Trial\n1")
+  assert_eq(r.cells.map(c => c.raw).join("|"), "4.00|5||9")
+  assert_true(r.cells[1].excluded)
+  assert_eq(r.cells[2].state, "empty")
+  assert_eq(r.cells[3].x_raw, "8")
+}
+
+///|
+test "version fallback must not accept arbitrary XML or nested impostors" {
+  for
+    text in [
+      "<GraphPadPrismFile><Table/></GraphPadPrismFile>", "<GraphPadPrismFile PrismXMLVersion=\"9.99\"><Table/></GraphPadPrismFile>",
+      "<GraphPadPrismFile xmlns=\"urn:unknown\" PrismXMLVersion=\"5.00\"><Table/></GraphPadPrismFile>",
+      "<GraphPadPrismFile xmlns:x=\"urn:x\" x:PrismXMLVersion=\"5.00\"><Table/></GraphPadPrismFile>",
+      "<other><GraphPadPrismFile PrismXMLVersion=\"5.00\"><Table/></GraphPadPrismFile></other>",
+    ] {
+    guard parse(text) is Err(d) else { fail("accepted an unverified document") }
+    assert_eq(d.code, "UNSUPPORTED_FILE")
+  }
+}

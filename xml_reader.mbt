@@ -57,9 +57,23 @@ fn issue(file : String, code : String, message : String) -> Diagnostic {
 }
 
 ///|
-fn xml_tag(e : @xml.NamespaceElement) -> String {
+/// Some legacy exports (including CRAN pzfx's example) omit xmlns.
+/// Opt in only at a versioned, unqualified document root.
+fn is_unqualified_prism5(e : @xml.NamespaceElement) -> Bool {
+  e.name.namespace_uri is None &&
+  e.name.local_name == "GraphPadPrismFile" &&
+  e.attributes.any(a => {
+    a.name.namespace_uri is None &&
+    a.name.local_name == "PrismXMLVersion" &&
+    a.value == "5.00"
+  })
+}
+
+///|
+fn xml_tag(e : @xml.NamespaceElement, unqualified : Bool) -> String {
   match e.name.namespace_uri {
-    Some(PrismNs) => e.name.local_name
+    None if unqualified => e.name.local_name
+    Some(PrismNs) if !unqualified => e.name.local_name
     Some(XslNs) if e.name.local_name == "stylesheet" => "xsl:stylesheet"
     _ => ""
   }
@@ -98,6 +112,7 @@ fn read_xml(input : String, file : String) -> Result[Node, Diagnostic] {
   let reader = @xml.NamespaceReader::from_string(xml)
   let root : Node = { tag: "#file", attrs: {}, children: [], text: "", }
   let stack = [root]
+  let mut unqualified = false
   let mut skip = 0
   let mut capture : StringBuilder? = None
   let mut rich_depth = 0
@@ -121,10 +136,13 @@ fn read_xml(input : String, file : String) -> Result[Node, Diagnostic] {
       Text(s) | CData(s) => if capture is Some(buf) { buf.write_string(s) }
       Start(e) | Empty(e) => {
         let open = ev.kind is Start(_)
+        if stack.length() == 1 && skip == 0 {
+          unqualified = is_unqualified_prism5(e)
+        }
         if capture is Some(buf) {
           // Prism also encodes a visible line break as a child of Font.
           // Count its opening event once, including the empty-element form.
-          if xml_tag(e) is ("BR" | "br") {
+          if xml_tag(e, unqualified) is ("BR" | "br") {
             buf.write_char('\n')
           }
           if open {
@@ -133,7 +151,7 @@ fn read_xml(input : String, file : String) -> Result[Node, Diagnostic] {
           continue
         }
         let parent = stack[stack.length() - 1]
-        let tag = xml_tag(e)
+        let tag = xml_tag(e, unqualified)
         if skip > 0 || !retain_child(parent.tag, tag) {
           if open {
             skip += 1
@@ -185,7 +203,7 @@ fn read_xml(input : String, file : String) -> Result[Node, Diagnostic] {
     _ =>
       Err(
         issue(
-          file, "UNSUPPORTED_FILE", "Expected a single GraphPadPrismFile with the Prism namespace",
+          file, "UNSUPPORTED_FILE", "Expected a Prism namespace or standalone unqualified GraphPadPrismFile with PrismXMLVersion=5.00",
         ),
       )
   }
