@@ -126,3 +126,41 @@ test "invalid typed attribute values cannot become valid by removing internal wh
     assert_eq(r.tables[0].code, "COLUMN_MISMATCH")
   }
 }
+
+///|
+test "empty optional columns do not hide a usable numeric X series" {
+  let a = "<XColumn><Title>x</Title><Subcolumn><d>3</d></Subcolumn></XColumn>"
+  let b = "<XAdvancedColumn><Title>x</Title><Subcolumn><d>3</d></Subcolumn></XAdvancedColumn>"
+  let start = "<Table ID=\"T\" TableType=\"XY\" XFormat=\"numbers\" YFormat=\"replicates\">"
+  let end = "<YColumn><Subcolumn><d>5</d></Subcolumn></YColumn></Table>"
+  for
+    columns in [
+      "<RowTitlesColumn Width=\"62\"/>" + a,
+      a + "<XAdvancedColumn Version=\"1\"/>",
+      "<XColumn/>" + b,
+    ] {
+    let r = report_for(start + columns + end)
+    assert_eq(r.exit_code(), 0)
+    assert_eq(r.tables[0].x_title, "x")
+    assert_eq(r.cells[0].x_raw, "3")
+    assert_eq(r.cells[0].row_title, "")
+    assert_eq(r.cells[0].raw, "5")
+  }
+}
+
+///|
+test "missing X, duplicate X and explicitly inconsistent widths still fail" {
+  let start = "<Table ID=\"T\" TableType=\"XY\" XFormat=\"numbers\" YFormat=\"replicates\">"
+  let end = "<YColumn><Subcolumn><d>5</d></Subcolumn></YColumn></Table>"
+  let x = "<XAdvancedColumn><Subcolumn><d>2</d></Subcolumn></XAdvancedColumn>"
+  for
+    columns in [
+      "<XColumn/>",
+      "<XColumn/><XColumn/>" + x,
+      "<XColumn Subcolumns=\"2\"/>" + x,
+    ] {
+    let r = report_for(start + columns + end)
+    assert_eq(r.tables[0].code, "UNSUPPORTED_X_FORMAT")
+    assert_eq(r.cells.length(), 0)
+  }
+}

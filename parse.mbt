@@ -125,10 +125,21 @@ priv struct Data {
 }
 
 ///|
+/// A lone layout-only column can be present even when that data channel
+/// is absent. Never discard duplicates, a declared nonzero width or text.
+fn optional_column(node : Node, tag : String) -> Array[Column] {
+  let cols = columns(node, tag)
+  match cols {
+    [col] if col.title.is_empty() && col.width_ok(0) => []
+    _ => cols
+  }
+}
+
+///|
 fn read_columns(node : Node) -> Data {
-  let xs = columns(node, "XColumn")
-  let advanced = columns(node, "XAdvancedColumn")
-  let row_names = columns(node, "RowTitlesColumn")
+  let xs = optional_column(node, "XColumn")
+  let advanced = optional_column(node, "XAdvancedColumn")
+  let row_names = optional_column(node, "RowTitlesColumn")
   let ys = columns(node, "YColumn")
   apply_labels(node, ys)
   let height = longest(xs + advanced + row_names + ys)
