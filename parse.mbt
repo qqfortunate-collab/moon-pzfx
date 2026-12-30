@@ -37,8 +37,10 @@ pub fn parse(input : String, file~ : String = "") -> Result[Report, Diagnostic] 
       excluded_y: None,
     }
     match validate(node, data, info) {
-      Ok(roles) =>
+      Ok(roles) => {
+        apply_labels(node, data.ys, info, report.diagnostics)
         report.tables.push(emit_table(info, data, roles, report.cells))
+      }
       Err(d) => {
         report.diagnostics.push(d)
         report.tables.push({
@@ -141,7 +143,6 @@ fn read_columns(node : Node) -> Data {
   let advanced = optional_column(node, "XAdvancedColumn")
   let row_names = optional_column(node, "RowTitlesColumn")
   let ys = columns(node, "YColumn")
-  apply_labels(node, ys)
   let height = longest(xs + advanced + row_names + ys)
   let width = match ys.get(0) {
     None => None

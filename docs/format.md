@@ -31,7 +31,7 @@
 
 - 对表、X、Y 和子列，取各自直接的 `Title`，按原序拼接其中所有文本片段，包含嵌入的粗体、上下标和对齐标签。保留标题中的空格和符号。无标题则留空，用序号区分同名列和无名列。
 - Prism 命名空间内的 `<BR/>` 和 `<br/>` 各保留为一个换行符（LF）。CSV 会给含换行的字段整体加引号，记录之间仍用 CRLF 分隔。
-- 行名取自 `RowTitlesColumn/Subcolumn/d`。子列标题优先取子列的直接标题，否则按 `SubColumnTitles/Subcolumn` 的序号读取。共享标题取第一个 `d`，独立标题按 Y 列序号取对应 `d`。这里的标题不计为测量数据。
+- 行名取自 `RowTitlesColumn/Subcolumn/d`。子列优先保留直接标题。只有重复测量列可从 `SubColumnTitles/Subcolumn` 补全标题。共享标题（OwnSet=0）取第一个 `d`，独立标题（OwnSet=1）按 Y 列序号取对应 `d`。存在多个候选且归属不明确时，保留原始数值及已有标题，对需要补全的标题留空并报告 `SUBTITLE_WARNING`。汇总列始终按统计角色解读，不套用重复测量的标题。
 - 一个 `Subcolumn` 中只对直接的 `d` 顺序编号。表行数为 X、行名及各 Y 子列的最大长度。短列仅在尾部补位置，不能因中间空值而前移。输出顺序为文档表序、表内行号、Y 列号、子列号，均从 1 开始。
 - 非空值保留 XML 解码后的原文，如 `0,298`、`1.20`。不自动替换小数点、不按区域设置猜千位符、不转浮点数。CSV 中带逗号的值必须整体引用。
 - `state` 分为 `value`（有文本）、`empty`（存在空白或空的 `d`）、`missing`（尾部没有写入该位置）。空白文本按原文保留，未写入的位置 `raw` 为空串。不得擅自补零。
@@ -54,7 +54,7 @@
 
 | 退出码 | 条件 | 处理 |
 | --- | --- | --- |
-| 0 | 全部表可导出，可能有 `SEQUENCE_WARNING` | 保留所有输出和警告 |
+| 0 | 全部表可导出，可能有 `SEQUENCE_WARNING` 或 `SUBTITLE_WARNING` | 保留所有输出和警告 |
 | 1 | `INPUT_IO`、`OUTPUT_IO`、`INVALID_XML`、`UNSUPPORTED_FILE`、`NO_TABLES` | 文件级失败，不报告成功。不得改写源文件或把旧输出当作新结果 |
 | 2 | `UNSUPPORTED_TABLE_TYPE`、`UNSUPPORTED_X_FORMAT`、`UNSUPPORTED_Y_FORMAT` | 记录为 unsupported，保留表清单并继续其余表。即使所有表都不支持，也报告 2 |
 | 2 | `COLUMN_MISMATCH`、`X_CONFLICT`、`INVALID_EXCLUDED`、`NO_DATA` | 记录为 invalid，整表不导出数值，其余表继续。该表的半成品不能出现在结果里 |

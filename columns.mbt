@@ -108,11 +108,33 @@ fn Column::first(self : Column) -> Array[Node] {
 ///|
 /// Read the table-level title matrix once. Direct titles on a subcolumn
 /// override its shared or per-series fallback.
-fn apply_labels(node : Node, ys : Array[Column]) -> Unit {
+fn apply_labels(
+  node : Node,
+  ys : Array[Column],
+  table : Table,
+  diagnostics : Array[Diagnostic],
+) -> Unit {
+  if table.y_format != "replicates" {
+    return
+  }
   guard node.child("SubColumnTitles") is Some(titles) else { return }
-  let per_series = titles.attr("OwnSet") is ("1" | "true")
+  let owner = titles.attr("OwnSet").trim().to_owned()
+  let per_series = owner == "true" || count_matches(owner, 1)
+  let shared = owner == "false" || count_matches(owner, 0)
   for k, sub in titles.all("Subcolumn") {
     let labels = sub.all("d")
+    if !per_series && !shared && labels.length() > 1 {
+      if ys.any(y => k < y.labels.length() && y.labels[k].is_empty()) {
+        diagnostics.push({
+          ..table.problem(
+            "SUBTITLE_WARNING",
+            "Cannot assign \{labels.length()} captions without OwnSet=0 or 1; retained explicit titles only",
+          ),
+          sub_no: Some(k + 1),
+        })
+      }
+      continue
+    }
     for j, y in ys {
       if k < y.labels.length() && y.labels[k].is_empty() {
         if labels.get(if per_series { j } else { 0 }) is Some(d) {

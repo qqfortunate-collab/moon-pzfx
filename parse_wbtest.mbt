@@ -164,3 +164,43 @@ test "missing X, duplicate X and explicitly inconsistent widths still fail" {
     assert_eq(r.cells.length(), 0)
   }
 }
+
+///|
+test "replicate captions must not overwrite the meaning of a summary subcolumn" {
+  let x =
+    #|<Table ID="S" TableType="XY" XFormat="numbers" YFormat="SDN">
+    #|<SubColumnTitles OwnSet="0">
+    #|<Subcolumn><d>Subject 1</d></Subcolumn>
+    #|<Subcolumn><d>Subject 2</d></Subcolumn>
+    #|<Subcolumn><d>Subject 3</d></Subcolumn>
+    #|</SubColumnTitles>
+    #|<XColumn><Subcolumn><d>1</d></Subcolumn></XColumn>
+    #|<YColumn><Subcolumn><d>2</d></Subcolumn>
+    #|<Subcolumn><Title>Spread</Title><d>0.2</d></Subcolumn>
+    #|<Subcolumn><d>3</d></Subcolumn></YColumn></Table>
+  let summary = report_for(x)
+  assert_eq(summary.cells.map(c => c.sub_title).join("|"), "|Spread|")
+  assert_eq(summary.tables[0].roles, "mean|sd|n")
+  let repeated = report_for(x.replace(old="SDN", new="replicates"))
+  assert_eq(
+    repeated.cells.map(c => c.sub_title).join("|"),
+    "Subject 1|Spread|Subject 3",
+  )
+}
+
+///|
+test "ambiguous caption ownership cannot assign one person's label to every series" {
+  let data =
+    #|<Table ID="T" TableType="XY" XFormat="numbers" YFormat="replicates">
+    #|<SubColumnTitles><Subcolumn><d>First</d><d>Second</d></Subcolumn></SubColumnTitles>
+    #|<XColumn><Subcolumn><d>1</d></Subcolumn></XColumn>
+    #|<YColumn><Subcolumn><d>2</d></Subcolumn></YColumn>
+    #|<YColumn><Subcolumn><d>3</d></Subcolumn></YColumn></Table>
+  let r = report_for(data)
+  assert_eq(r.cells.map(c => c.sub_title).join("|"), "|")
+  assert_eq(r.cells.map(c => c.raw).join("|"), "2|3")
+  assert_eq(r.diagnostics.length(), 1)
+  assert_eq(r.diagnostics[0].code, "SUBTITLE_WARNING")
+  assert_eq(r.diagnostics[0].sub_no, Some(1))
+  assert_eq(r.exit_code(), 0)
+}
