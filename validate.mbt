@@ -16,7 +16,7 @@ fn validate(
   t : Table,
   xy_only : Bool,
 ) -> Result[Array[String], Diagnostic] {
-  let grouped = !xy_only && t.table_type == "OneWay"
+  let grouped = !xy_only && t.table_type is ("OneWay" | "TwoWay")
   if !node.attr("ExtTableType").is_empty() {
     return Err(
       t.problem(
@@ -63,6 +63,9 @@ fn validate(
     } else {
       None
     }
+  } else if t.table_type == "TwoWay" && t.y_format != "replicates" {
+    // Only the side-by-side replicate layout has external reference coverage.
+    None
   } else {
     roles_for(t.y_format, width)
   }

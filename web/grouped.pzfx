@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GraphPadPrismFile PrismXMLVersion="5.00">
+  <TableSequence><Ref ID="T1"/><Ref ID="T2"/></TableSequence>
+  <Table ID="T1" TableType="OneWay" XFormat="none">
+    <Title>两批纸张的厚度 (mm)</Title>
+    <YColumn Subcolumns="1"><Title>甲批</Title>
+      <Subcolumn><d>0.110</d><d>0.114</d><d>0.108</d><d>0.113</d></Subcolumn>
+    </YColumn>
+    <YColumn Subcolumns="1"><Title>乙批</Title>
+      <Subcolumn><d>0.101</d><d>0.103</d><d>0.102</d></Subcolumn>
+    </YColumn>
+  </Table>
+  <Table ID="T2" TableType="TwoWay" XFormat="none" YFormat="replicates" Replicates="3">
+    <Title>纸张厚度按位置分组 (mm)</Title>
+    <RowTitlesColumn><Subcolumn><d>左侧</d><d>中央</d><d>右侧</d></Subcolumn></RowTitlesColumn>
+    <YColumn Subcolumns="3"><Title>甲批</Title>
+      <Subcolumn><d>0.110</d><d>0.112</d><d>0.108</d></Subcolumn>
+      <Subcolumn><d>0.113</d><d>0.112</d><d>0.112</d></Subcolumn>
+      <Subcolumn><d>0.111</d><d/><d>0.108</d></Subcolumn>
+    </YColumn>
+    <YColumn Subcolumns="3"><Title>乙批</Title>
+      <Subcolumn><d>0.100</d><d>0.102</d><d>0.101</d></Subcolumn>
+      <Subcolumn><d>0.099</d><d>0.104</d><d>0.102</d></Subcolumn>
+      <Subcolumn><d Excluded="1">0.210</d><d>0.103</d></Subcolumn>
+    </YColumn>
+  </Table>
+</GraphPadPrismFile>

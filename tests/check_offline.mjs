@@ -127,5 +127,13 @@ assert.deepEqual(demo.tables.map(t => [t.rows, t.series, t.width, t.empty_y, t.e
   [[8, 2, 3, 1, 1], [4, 1, 3, 0, 0]]);
 assert.equal(demo.tables[1].roles, 'mean|sem|n');
 assert.equal(demo.cells.length, 60);
+const grouped = JSON.parse(invoke('分组数据.pzfx', Buffer.from(demos.grouped, 'base64')).json);
+assert.deepEqual(grouped.tables.map(t => [t.table_type, t.output_rows, t.empty_y, t.excluded_y]),
+  [['OneWay', 8, 1, 0], ['TwoWay', 18, 2, 1]]);
+assert.ok(grouped.cells.every(c => c.x_state === 'missing' && c.x_raw === ''));
+assert.equal(grouped.cells[8].row_title, '左侧');
+assert.equal(grouped.cells[13].excluded, true);
+assert.equal(grouped.cells[16].state, 'empty');
+assert.equal(grouped.cells[25].state, 'missing');
 assert.equal(Buffer.compare(Buffer.from(demos.edge, 'base64'), read('fixtures/synthetic/edge.pzfx')), 0);
-console.log('Offline worker passed: 6 files, 17 tables, 747 Y positions, 7 edge cases, 3 input errors, 2 demos.');
+console.log('Offline worker passed: 6 files, 17 tables, 747 Y positions, 7 edge cases, 3 input errors, 3 demos.');

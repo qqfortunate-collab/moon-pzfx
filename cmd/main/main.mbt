@@ -2,7 +2,7 @@
 let usage : String =
   #|moon-pzfx <input.pzfx> --out <directory> [--format both|csv|json] [--xy-only]
   #|
-  #|Read numeric XY and supported OneWay tables. Use --xy-only to skip other types.
+  #|Read XY, OneWay and TwoWay tables. Use --xy-only to skip non-XY tables.
   #|Write tables.csv, cells.csv and report.json without overwriting existing files.
   #|Exit 0: complete. Exit 1: input, usage or output error. Exit 2: tables skipped.
 

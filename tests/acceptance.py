@@ -192,6 +192,19 @@ def run_cli(cli, work, files, golden):
     src = work / "edge.pzfx"
     shutil.copyfile(FIX / "synthetic" / src.name, src)
     check_edge(export(cli, src, work / "edge", golden, "both", edge=True))
+    src = ROOT / "web/grouped.pzfx"
+    out = work / "grouped"
+    invoke(cli, src, out, 0)
+    groups = json.loads((out / "report.json").read_text(encoding="utf-8"))
+    check([t["table_type"] for t in groups["tables"]], ["OneWay", "TwoWay"], "group layouts")
+    check([t["output_rows"] for t in groups["tables"]], [8, 18], "group positions")
+    check([t["empty_y"] for t in groups["tables"]], [1, 2], "group blanks")
+    check(groups["cells"][8]["row_title"], "左侧", "TwoWay row label")
+    check(groups["cells"][13]["excluded"], True, "TwoWay excluded")
+    check(groups["cells"][16]["state"], "empty", "TwoWay blank")
+    check(groups["cells"][25]["state"], "missing", "TwoWay missing")
+    check(read_csv(out / "cells.csv")[1][13]["excluded"], "true", "group CSV excluded")
+    invoke(cli, src, work / "skip-grouped", 2, "UNSUPPORTED_TABLE_TYPE", xy_only=True)
     for fmt in ("csv", "json"):
         export(cli, work / "c1.pzfx", work / fmt, golden, fmt)
 
@@ -207,7 +220,7 @@ def run_cli(cli, work, files, golden):
                                 ("new.prism", "PK", "UNSUPPORTED_FILE")]:
         (work / name).write_text(content, encoding="utf-8")
         invoke(cli, work / name, work / code, 1, code)
-    print("CLI checks passed: 717 XY + 30 OneWay positions, CSV, JSON, edge cases, format selection and file errors.")
+    print("CLI checks passed: 717 XY + 30 OneWay positions, grouped sample, CSV, JSON, edge cases, format selection and file errors.")
 
 
 if __name__ == "__main__":

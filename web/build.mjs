@@ -12,6 +12,7 @@ if (!engine.includes('exports.convert')) throw Error('Build the JS package web f
 const worker = 'const exports = {};\n' + engine + '\n' + read('web/worker.js');
 const files = {
   cooling: b64(read('web/cooling.pzfx')),
+  grouped: b64(read('web/grouped.pzfx')),
   edge: b64(read('fixtures/synthetic/edge.pzfx')),
 };
 const core = resolve(process.env.MOON_TOOLCHAIN_ROOT || process.env.MOON_HOME ||

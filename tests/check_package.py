@@ -54,14 +54,14 @@ def unpack(root, archive, dest):
         "fixtures/NOTICE.md", "fixtures/sources.json", "fixtures/synthetic/edge.pzfx",
         "fixtures/expected/cells.csv", "fixtures/expected/tables.csv", *hashes,
         "web/moon.pkg", "web/engine.mbt", "web/build.mjs", "web/template.html",
-        "web/cooling.pzfx", "web/app.js", "web/worker.js", "web/style.css",
+        "web/cooling.pzfx", "web/grouped.pzfx", "web/app.js", "web/worker.js", "web/style.css",
     }
     for pattern in ("*.mbt", "cmd/main/*.mbt"):
         required.update(p.relative_to(root).as_posix() for p in root.glob(pattern))
     optional = {"pkg.generated.mbti", "cmd/main/pkg.generated.mbti", "web/pkg.generated.mbti",
                 "fixtures/README.md", "fixtures/synthetic/README.md"}
     optional.update({"tests/acceptance.py", "tests/check_package.py", "tests/check_external.py",
-                     "tests/check_offline.mjs"})
+                     "tests/check_grouped.py", "tests/check_offline.mjs"})
     with ZipFile(archive) as z:
         names = set(z.namelist())
         require(len(names) == len(z.infolist()), "duplicate ZIP member")

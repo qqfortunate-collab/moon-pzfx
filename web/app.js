@@ -230,7 +230,7 @@ function save(kind) {
 }
 
 function demo(key) {
-  const name = key === 'cooling' ? '水温记录.pzfx' : '异常表格.pzfx';
+  const name = {cooling: '水温记录.pzfx', grouped: '分组数据.pzfx', edge: '异常表格.pzfx'}[key];
   openDocument(name, () => bytes(demos[key]).buffer, true);
 }
 
@@ -241,7 +241,7 @@ function chooseFile(files) {
 }
 
 for (const kind of ['tables', 'cells', 'json']) $(kind).onclick = () => save(kind);
-for (const key of ['cooling', 'edge']) $(key).onclick = () => demo(key);
+for (const key of Object.keys(demos)) $(key).onclick = () => demo(key);
 $('choose').onclick = () => $('file').click();
 $('file').onchange = () => { if ($('file').files.length) chooseFile($('file').files); };
 $('clear').onclick = () => reset('请选择一个 .pzfx 文件，或点击示例开始。');

@@ -17,8 +17,11 @@
 !/fixtures/tables/viability-ic50.pzfx
 !/fixtures/synthetic/edge.pzfx
 !/web/cooling.pzfx
+!/web/grouped.pzfx
 
 # Local settings
+__pycache__/
+*.pyc
 /.vscode/
 /.idea/
 .DS_Store

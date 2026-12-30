@@ -88,20 +88,20 @@ def verify(out, expected):
                     check(obj[field], val, f"{key} JSON row {i} field {field}")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path, help="Local copy of the original CRAN .pzfx file")
+def run_comparison(description, read_reference, checksum):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("source", type=Path, help="Local copy of the unmodified external PZFX")
     default_cli = Path(__file__).resolve().parents[1] / "_build/js/release/build/cmd/main/main.js"
     parser.add_argument("--cli", type=Path, default=default_cli, help="Compiled main.js")
     args = parser.parse_args()
-    expected = reference(args.source)
+    expected = read_reference(args.source)
     with TemporaryDirectory(prefix="pzfx-external-") as tmp:
         out = Path(tmp) / "export"
         subprocess.run(["node", args.cli, args.source, "--out", out], check=True, timeout=30)
         verify(out, expected)
-    check(hashlib.sha256(args.source.read_bytes()).hexdigest(), SHA256, "unchanged source")
-    print("PASS: CRAN pzfx, 1 XY table, 78 Y positions, 4 blanks. CSV and JSON match XML.")
+    check(hashlib.sha256(args.source.read_bytes()).hexdigest(), checksum, "unchanged source")
 
 
 if __name__ == "__main__":
-    main()
+    run_comparison(__doc__, reference, SHA256)
+    print("PASS: CRAN pzfx, 1 XY table, 78 Y positions, 4 blanks. CSV and JSON match XML.")

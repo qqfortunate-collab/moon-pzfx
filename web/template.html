@@ -25,6 +25,7 @@
   <div class="tools">
     <span>试用示例</span>
     <button class="text" id="cooling">水温记录</button>
+    <button class="text" id="grouped">分组数据</button>
     <button class="text" id="edge">异常表格</button>
     <span class="gap"></span>
     <button class="text" id="clear">清除文件</button>
@@ -61,10 +62,10 @@
 <div id="drop" hidden>松开以打开一个 .pzfx 文件</div>
 <dialog id="help" aria-labelledby="help-title">
   <div class="dialog-head"><h2 id="help-title">使用说明</h2><button id="dismiss">关闭</button></div>
-  <p>支持数值 X 的 XY 表和无 X 的 OneWay 单子列原始值。XY 数据可以是重复测量、均值加 SD 或 SEM、附带样本量 N 的汇总列。仅支持旧版 .pzfx，无法还原图形或读取新版 .prism。</p>
+  <p>支持数值 X 的 XY 表、OneWay 单子列原始值、TwoWay 并排重复测量。XY 数据可以是重复测量、均值加 SD 或 SEM、附带样本量 N 的汇总列。仅支持旧版 .pzfx，无法还原图形或读取新版 .prism。</p>
   <p>点击文件里的表名可切换预览。遇到不支持的表，可在表清单和完整 JSON 中查看原因。导出前请检查跳过的表和提示。</p>
   <p>空位不会补零。导入电子表格时请把原始值和标签设为文本，尤其是小数逗号、长数字或以等号开头的内容。原始文件不会被修改。</p>
-  <p>两个示例均为模拟数据。页面不请求网络，刷新或点“清除文件”即可释放当前结果。独立项目，与 GraphPad 官方无关联。</p>
+  <p>示例均为模拟数据。页面不请求网络，刷新或点“清除文件”即可释放当前结果。独立项目，与 GraphPad 官方无关联。</p>
   <details><summary>开源许可与第三方声明</summary><pre>@@LICENSES@@</pre></details>
 </dialog>
 <script id="demos" type="application/json">@@DEMOS@@</script>

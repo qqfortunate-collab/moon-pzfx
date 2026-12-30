@@ -71,3 +71,76 @@ test "default mode reads all eight public tables, including both OneWay tables" 
   assert_eq(group[14].row, 3)
   assert_eq(r.cells[r.cells.length() - 1].table_id, "Table59")
 }
+
+///|
+test "TwoWay: keep row labels, replicates, empty groups and ragged tails without inventing X" {
+  let source =
+    #|<Table ID="G" TableType="TwoWay" XFormat="none" YFormat="replicates" Replicates="3">
+    #|<RowTitlesColumn><Subcolumn><d>r<B>1</B></d><d>r2</d></Subcolumn></RowTitlesColumn>
+    #|<YColumn Subcolumns="3"><Title>First</Title>
+    #|<Subcolumn><d>0,12</d><d>0</d></Subcolumn>
+    #|<Subcolumn><d Excluded="1">8</d><d/></Subcolumn>
+    #|<Subcolumn><d>7</d></Subcolumn></YColumn>
+    #|<YColumn Subcolumns="3"><Title>Empty</Title>
+    #|<Subcolumn/><Subcolumn/><Subcolumn/></YColumn>
+    #|</Table>
+  let r = report_for(source)
+  assert_eq(r.exit_code(), 0)
+  assert_eq(r.tables[0].roles, "replicate|replicate|replicate")
+  assert_eq(r.tables[0].empty_y, Some(8))
+  assert_eq(r.tables[0].excluded_y, Some(1))
+  assert_eq(r.cells.length(), 12)
+  assert_eq(r.cells[0].row_title, "r1")
+  assert_eq(r.cells[0].raw, "0,12")
+  assert_eq(r.cells[1].sub_no, 2)
+  assert_true(r.cells[1].excluded)
+  assert_eq(r.cells[6].raw, "0")
+  assert_eq(r.cells[7].state, "empty")
+  assert_eq(r.cells[8].state, "missing")
+  assert_eq(r.cells[11].row_title, "r2")
+  assert_eq(r.cells[11].series_title, "Empty")
+  assert_eq(r.cells[11].sub_no, 3)
+  for c in r.cells {
+    assert_eq(c.x_state, "missing")
+    assert_eq(c.x_raw, "")
+    assert_false(c.x_excluded)
+  }
+}
+
+///|
+test "TwoWay single replicate stays distinct from a OneWay observation" {
+  let source =
+    #|<Table ID="T" TableType="TwoWay" XFormat="none" YFormat="replicates" Replicates="1">
+    #|<RowTitlesColumn><Subcolumn/></RowTitlesColumn>
+    #|<YColumn><Subcolumn><d>1</d></Subcolumn></YColumn></Table>
+  let r = report_for(source)
+  assert_eq(r.exit_code(), 0)
+  assert_eq(r.cells[0].role, "replicate")
+  assert_eq(r.cells[0].row_title, "")
+  guard parse(sample_doc(source), xy_only=true) is Ok(xy) else {
+    fail("compatibility mode")
+  }
+  assert_eq(xy.tables[0].code, "UNSUPPORTED_TABLE_TYPE")
+  assert_eq(xy.cells.length(), 0)
+}
+
+///|
+test "do not infer unverified TwoWay formats or flatten nested tables" {
+  let start = "<Table ID=\"U\" TableType=\"TwoWay\" XFormat=\"none\" "
+  let end = "><YColumn><Subcolumn><d>3</d></Subcolumn></YColumn></Table>"
+  for
+    (tag, code) in [
+      ("", "UNSUPPORTED_Y_FORMAT"),
+      ("YFormat=\"SDN\"", "UNSUPPORTED_Y_FORMAT"),
+      ("YFormat=\"replicates\" Replicates=\"2\"", "COLUMN_MISMATCH"),
+      (
+        "YFormat=\"replicates\" ExtTableType=\"Nested\"", "UNSUPPORTED_TABLE_TYPE",
+      ),
+      ("ExtTableType=\"MultipleVariables\"", "UNSUPPORTED_TABLE_TYPE"),
+    ] {
+    let result = report_for(start + tag + end)
+    assert_eq(result.diagnostics[0].code, code)
+    assert_eq(result.cells.length(), 0)
+    assert_eq(result.exit_code(), 2)
+  }
+}

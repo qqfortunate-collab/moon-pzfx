@@ -1,6 +1,6 @@
 # moon-pzfx
 
-Export legacy GraphPad Prism XY and OneWay tables to CSV and JSON with MoonBit. Preserve raw values, exclusions and column roles, and report skipped tables.
+Export legacy GraphPad Prism XY, OneWay and TwoWay tables to CSV and JSON with MoonBit. Preserve raw values, exclusions and column roles, and report skipped tables.
 
 在项目根目录用 MoonBit 和 Node.js 24 运行一个完整示例，无需安装 GraphPad Prism。
 
@@ -15,7 +15,7 @@ moon run cmd/main --target js -- fixtures/tables/viability.pzfx --out out/first
 登录 GitHub，在 [Actions](https://github.com/qqfortunate-collab/moon-pzfx/actions/workflows/ci.yml) 选择最近一次成功的构建，在页面底部的 Artifacts 下载 `moon-pzfx-offline`，解压后双击 `moon-pzfx.html`。使用成品无需安装 MoonBit、Node.js 或 GraphPad Prism。
 
 1. 打开后先看内置的模拟水温记录。第一张表保留每次测量，第二张表把均值、标准误和样本量分开显示。
-2. 勾选“仅看空位或划除值所在行”，检查两处特殊位置。切换到“异常表格”可查看不支持的表为什么会被跳过。
+2. 勾选“仅看空位或划除值所在行”，检查两处特殊位置。切换到“分组数据”比较 OneWay 与 TwoWay 的布局，或选“异常表格”查看跳过原因。
 3. 拖入自己的 `.pzfx` 文件，按表名预览，再选择“数据 CSV”“表清单 CSV”或“完整 JSON”。筛选只影响屏幕上的行，下载结果包括全部可读表。
 
 页面在浏览器本机运行，不向服务器传输文件。请使用支持 Web Worker 的现代浏览器。命令行和离线版共用同一个 MoonBit 库，离线版的原表布局仅用于阅读。
@@ -89,7 +89,7 @@ JS 测试覆盖库、命令行参数和样例。Wasm-GC 测试仅覆盖与平台
 
 ### 从源码生成离线页
 
-在项目根目录运行以下命令，得到可独立使用的 `out/moon-pzfx.html`。页面内置两个手工编写的示例，构建过程只嵌入指定文件和依赖的开源声明。
+在项目根目录运行以下命令，得到可独立使用的 `out/moon-pzfx.html`。页面内置三份模拟文件，构建过程只嵌入指定文件和依赖的开源声明。
 
 ```shell
 moon build web --target js --release --deny-warn
@@ -113,6 +113,14 @@ python tests/check_external.py exponential_decay.pzfx
 
 脚本先检查原件的 SHA-256，再用 Python 标准库独立读取 XML，不依赖仓库内的预期 CSV。应核对出 13 行、2 个系列、每组 3 次重复，共 78 个位置，其中 4 个为空。所有位置都会逐项比对 CSV 和 JSON 的 16 个字段。
 
+针对纵向记录和分组表，可在 [Zenodo 5636841](https://zenodo.org/records/5636841) 单独下载 `Tables_and_Graphs_for_Figures.pzfx`。保持原文件不变，从项目根目录运行下面的命令。外部原件不随项目打包。
+
+```shell
+python tests/check_grouped.py Tables_and_Graphs_for_Figures.pzfx
+```
+
+该原件有 29 张 OneWay 和 3 张 TwoWay 表。独立检查涵盖 743 个位置，其中 578 个有值、7 个显式为空、158 个是列尾缺项。三张 TwoWay 表分别有 1、3、5 个并排子列。
+
 ## 为什么要区分三列数
 
 同一行里的三个数字可能是三次测量，也可能依次代表均值、标准差和样本量。仅按列数拆表会让导出的数据看起来正常，却改变了含义。读取器先检查文件中记录的列类型，再保留每个值的位置、标签和排除标记。
@@ -121,6 +129,7 @@ python tests/check_external.py exponential_decay.pzfx
 
 - XY 表要求数值 X。区分重复测量、均值与标准差、均值与标准误，以及附带样本量的两种汇总格式。
 - OneWay 表支持无 X、每个系列一列原始观测值的格式。各组可有不同长度，较短组尾部补上 `missing` 标记，不补零。
+- TwoWay 表支持无 X 且 `YFormat="replicates"` 的并排重复测量。行名、组名和重复序号分别保存。暂不接收未验证的 TwoWay 汇总格式及 Nested 扩展表。
 - 保留源表顺序、原始数字文本、行名、列标题、重复序号、空位和排除状态。CSV 与 JSON 使用一致的表号和坐标。
 - 不支持的表格要列出名称、位置和原因。一个文件中其余可读表仍可导出，整次操作明确报告为部分成功。
 - 不读取新版 `.prism` 或旧二进制 `.pzf`，不重建图形、分析结果、版式或项目文件。不会利用汇总值推测原始测量。

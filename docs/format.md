@@ -1,6 +1,6 @@
 # 首版数据结构和错误处理
 
-适用对象为旧版 PZFX 中的数值 XY 表和单列观测型 OneWay 表。命令行 `--xy-only` 与库参数 `xy_only=true` 均可保留原有的 XY 范围。本文约定预期行为，方便不同实现用相同输入独立核对。
+适用对象为旧版 PZFX 中的数值 XY 表、单列观测型 OneWay 表和并排重复测量型 TwoWay 表。命令行 `--xy-only` 与库参数 `xy_only=true` 均可保留原有的 XY 范围。本文约定预期行为，方便不同实现用相同输入独立核对。
 
 ## 1. 定位文件与数据表
 
@@ -16,6 +16,8 @@
 ### 没有数值 X 的表
 
 OneWay 原始值沿行排列，每个系列只有 1 个子列。仅接受 `XFormat="none"`、无有效 X 列且未声明 `YFormat` 和 `Replicates` 的单子列结构，参考 [GraphPad 数据布局说明](https://www.graphpad.com/guides/prism/latest/user-guide/stacked_vs__side-by-side_repli.htm) 和 [R pzfx 的写入器](https://rdrr.io/cran/pzfx/src/R/write_pzfx.R)。每条观测保留原 `row`、`row_title` 和 `series_no`，`sub_no` 为 1，`role` 为 `value`。不推断不同列同行之间一定配对。
+
+TwoWay 的重复观测并排存放。仅接受 `XFormat="none"`、无有效 X 列、`YFormat="replicates"` 的结构。把原始行名保存在 `row_title` 中，`series_no` 与 `series_title` 表示所在的组，`sub_no` 区分同一组内的观测，`role` 为 `replicate`。单个子列仍按重复测量保留。显式空值和短列尾部缺项保留不同状态。若声明了 `Replicates`，必须与实际子列数一致。没有 Y 类型标记或属于汇总格式的 TwoWay 表报告 `UNSUPPORTED_Y_FORMAT`。
 
 无 X 的表使用 `x_raw=""`、`x_state="missing"`、`x_excluded=false`，不把行号或行名当成 X。离线预览省略 X 栏，筛选异常时不计本来就没有的 X。带有非空 `ExtTableType` 的扩展表单独报告不支持，避免把 Nested 等表型混为常规数据。
 
