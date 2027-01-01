@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "local/moon-pzfx/web"
+package "qqfortunate-collab/moon-pzfx/web"
 
 // Values
 pub fn convert(String, String, (String, String, String) -> Unit, (String, String) -> Unit) -> Unit

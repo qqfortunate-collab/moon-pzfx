@@ -2,7 +2,7 @@
 
 Export legacy GraphPad Prism XY, OneWay and TwoWay tables to CSV and JSON with MoonBit. Preserve raw values, exclusions and column roles, and report skipped tables.
 
-在项目根目录用 MoonBit 和 Node.js 24 运行一个完整示例，无需安装 GraphPad Prism。
+在 [GitHub 源码](https://github.com/qqfortunate-collab/moon-pzfx)根目录用 MoonBit 和 Node.js 24 运行一个完整示例，无需安装 GraphPad Prism。要在自己的程序里读取数据表，请看[作为库使用](#作为库使用)。
 
 ```shell
 moon run cmd/main --target js -- fixtures/tables/viability.pzfx --out out/first
@@ -55,7 +55,21 @@ node _build/js/release/build/cmd/main/main.js fixtures/tables/viability.pzfx --o
 
 ## 作为库使用
 
-本地模块暂用 `local/moon-pzfx`，未发布到 Mooncakes。在同一工程的另一个包中可用 `import { "local/moon-pzfx" @pzfx }` 导入库。下例展示已读取 UTF-8 文本时的处理方式。
+在自己的 MoonBit 工程根目录从 [Mooncakes](https://mooncakes.io/docs/qqfortunate-collab/moon-pzfx) 安装解析库。
+
+```shell
+moon add qqfortunate-collab/moon-pzfx@0.1.0
+```
+
+把以下导入项加入调用方的 `moon.pkg`。如果已有 `import` 块，只需加入其中的一行。
+
+```moonbit
+import {
+  "qqfortunate-collab/moon-pzfx" @pzfx,
+}
+```
+
+以下函数接收已读入的 UTF-8 文本，输出表清单并报告解析问题。
 
 ```moonbit
 fn summarize(text : String) -> Unit {

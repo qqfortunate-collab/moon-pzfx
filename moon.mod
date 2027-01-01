@@ -1,4 +1,4 @@
-name = "local/moon-pzfx"
+name = "qqfortunate-collab/moon-pzfx"
 
 version = "0.1.0"
 
